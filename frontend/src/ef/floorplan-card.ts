@@ -618,7 +618,7 @@ export class FloorplanCard extends LitElement {
    */
   private _goToFloor(floors: readonly Floor[], id: string): void {
     const wasSameFloor = this._activeFloorId === id;
-    const leftFloorId = this._activeFloorId;
+    const leftFloorId = this._shownFloorId();
     this._activeFloorId = id;
     lastViewedFloor.set(floorMemoryKey(floors), id);
     // floorplan-panel: tell the host the zoomed room is gone, so its sidebar returns to the overview
@@ -627,6 +627,17 @@ export class FloorplanCard extends LitElement {
 
     if (wasSameFloor || !this.hass || !this._config?.historyReplay?.enabled) return;
     this._replayController.resetForFloorChange();
+  }
+
+  /** floorplan-panel: ID der angezeigten Etage, mit demselben Fallback wie render(). */
+  private _shownFloorId(): string | undefined {
+    if (!this._config) return this._activeFloorId;
+    const floors = getFloors(this._config);
+    return (
+      floors.find((f) => f.id === this._activeFloorId) ??
+      floors.find((f) => f.id === this._config?.defaultFloor) ??
+      floors[0]
+    )?.id;
   }
 
   /** floorplan-panel: service floorplan_panel.show_room — jump to a room (id or name) and zoom in. */
@@ -654,7 +665,7 @@ export class FloorplanCard extends LitElement {
     this._emitAreaTap(id, false);
   }
 
-  private _emitAreaTap(areaId: string, zoomed: boolean, floorId: string | undefined = this._activeFloorId): void {
+  private _emitAreaTap(areaId: string, zoomed: boolean, floorId: string | undefined = this._shownFloorId()): void {
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
         detail: { areaId, floorId, zoomed },
@@ -678,7 +689,7 @@ export class FloorplanCard extends LitElement {
     // floorplan-panel: lets the host open its room sidebar
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
-        detail: { areaId: a.id, floorId: this._activeFloorId, zoomed: this._zoomedAreaId === a.id },
+        detail: { areaId: a.id, floorId: this._shownFloorId(), zoomed: this._zoomedAreaId === a.id },
         bubbles: true,
         composed: true,
       }),

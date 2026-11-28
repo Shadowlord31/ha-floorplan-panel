@@ -57,4 +57,39 @@ describe("Etagenwechsel mit echter fp-ef-card", () => {
     expect(card._activeFloorId).toBe("f2");
     expect(hass.callService).toHaveBeenCalledWith("switch", "turn_off", { entity_id: "switch.grundriss_a" });
   });
+
+  it("erster Tipp nach dem Neuladen (_activeFloorId undefined) schaltet den Schalter ein", async () => {
+    const hass = makeHass("");
+    const el = document.createElement("floorplan-panel-card") as FloorplanPanelCard;
+    el.hass = hass;
+    document.body.appendChild(el);
+    await flush();
+    const card = el.shadowRoot!.querySelector("fp-ef-card") as any;
+    card._activeFloorId = undefined;
+    hass.callService.mockClear();
+
+    card._onAreaClick({ id: "a" });
+    await flush();
+
+    expect(hass.callService).toHaveBeenCalledWith("switch", "turn_on", { entity_id: "switch.grundriss_a" });
+  });
+
+  it("erster Etagenwechsel nach dem Neuladen meldet die verlassene Etage", async () => {
+    const hass = makeHass("switch.grundriss_a");
+    const el = document.createElement("floorplan-panel-card") as FloorplanPanelCard;
+    el.hass = hass;
+    document.body.appendChild(el);
+    await flush();
+    const card = el.shadowRoot!.querySelector("fp-ef-card") as any;
+    card._activeFloorId = undefined;
+    const events: any[] = [];
+    card.addEventListener("fp-area-tap", (e: CustomEvent) => events.push(e.detail));
+    hass.callService.mockClear();
+
+    card._goToFloor([{ id: "f1" }, { id: "f2" }], "f2");
+    await flush();
+
+    expect(events).toEqual([{ areaId: "a", floorId: "f1", zoomed: false }]);
+    expect(hass.callService).toHaveBeenCalledWith("switch", "turn_off", { entity_id: "switch.grundriss_a" });
+  });
 });
