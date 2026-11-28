@@ -8493,7 +8493,7 @@ async function xp(t, e, n, r) {
     }
   };
 }
-const _p = "1.0.0", mp = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const _p = "1.0.1", mp = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null
 }, Symbol.toStringTag, { value: "Module" }));
 export {
