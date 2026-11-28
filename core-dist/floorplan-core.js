@@ -6874,8 +6874,8 @@ let B = class extends Z {
    * dropping a zoom that belonged to the floor being left.
    */
   _goToFloor(t, e) {
-    const n = this._activeFloorId === e;
-    this._activeFloorId = e, Xn.set(Zn(t), e), this._zoomedAreaId && this._emitAreaTap(this._zoomedAreaId, !1), this._zoomedAreaId = void 0, !(n || !this.hass || !this._config?.historyReplay?.enabled) && this._replayController.resetForFloorChange();
+    const n = this._activeFloorId === e, r = this._activeFloorId;
+    this._activeFloorId = e, Xn.set(Zn(t), e), this._zoomedAreaId && this._emitAreaTap(this._zoomedAreaId, !1, r), this._zoomedAreaId = void 0, !(n || !this.hass || !this._config?.historyReplay?.enabled) && this._replayController.resetForFloorChange();
   }
   /** floorplan-panel: service floorplan_panel.show_room — jump to a room (id or name) and zoom in. */
   showRoom(t, e) {
@@ -6895,10 +6895,10 @@ let B = class extends Z {
     const t = this._zoomedAreaId;
     this._zoomedAreaId = void 0, this._emitAreaTap(t, !1);
   }
-  _emitAreaTap(t, e) {
+  _emitAreaTap(t, e, n = this._activeFloorId) {
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
-        detail: { areaId: t, floorId: this._activeFloorId, zoomed: e },
+        detail: { areaId: t, floorId: n, zoomed: e },
         bubbles: !0,
         composed: !0
       })
@@ -7449,7 +7449,7 @@ let B = class extends Z {
                 class="zoom-out"
                 title="Zoom out"
                 aria-label="Zoom out"
-                @click=${() => this._zoomedAreaId = void 0}
+                @click=${() => this.resetView()}
               >
                 <ha-icon icon="mdi:magnify-minus-outline"></ha-icon>
               </button>` : y}
@@ -8493,7 +8493,7 @@ async function xp(t, e, n, r) {
     }
   };
 }
-const _p = "1.0.0", mp = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const _p = "1.0.1", mp = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null
 }, Symbol.toStringTag, { value: "Module" }));
 export {

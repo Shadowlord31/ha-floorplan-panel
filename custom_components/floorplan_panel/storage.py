@@ -17,6 +17,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    DEFAULT_AUTO_OFF_MINUTES,
     HISTORY_LIMIT,
     SAMPLE_FILE,
     SIGNAL_EVENT,
@@ -25,6 +26,7 @@ from .const import (
     STORAGE_KEY_PLAN,
     STORAGE_VERSION,
 )
+from .rooms import RoomSelection
 from .schema import empty_plan, validate_plan
 
 _LOGGER = logging.getLogger(__name__)
@@ -37,8 +39,9 @@ class RevisionConflict(Exception):
 class FloorplanData:
     """Hält Grundriss, Revision und Verlauf und schreibt sie in .storage."""
 
-    def __init__(self, hass: HomeAssistant) -> None:
+    def __init__(self, hass: HomeAssistant, auto_off_minutes: int = DEFAULT_AUTO_OFF_MINUTES) -> None:
         self.hass = hass
+        self.selection = RoomSelection(hass, auto_off_minutes)
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY_PLAN)
         self._history_store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY_HISTORY)
         self.plan: dict[str, Any] = empty_plan()

@@ -1,4 +1,4 @@
-"""Floorplan Panel: 2D-Grundriss der Wohnung als eigenes Sidebar-Panel."""
+"""Floorplan Panel: 2D-Grundriss der Wohnung als Admin-Editor-Panel und Lovelace-Karte."""
 
 from __future__ import annotations
 
@@ -12,12 +12,16 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 from .const import (
+    CARD_FILE,
+    CONF_AUTO_OFF_MINUTES,
+    DEFAULT_AUTO_OFF_MINUTES,
     DOMAIN,
     PANEL_COMPONENT,
     PANEL_FILE,
     PANEL_ICON,
     PANEL_TITLE,
     PANEL_URL_PATH,
+    PLATFORMS,
     STATIC_URL,
     VERSION,
 )
@@ -33,6 +37,7 @@ FRONTEND_DIR = Path(__file__).parent / "frontend"
 # dürfen daher nur einmal pro HA-Lauf registriert werden (überlebt Reloads).
 _STATIC_REGISTERED = f"{DOMAIN}_static_versions"
 _WS_REGISTERED = f"{DOMAIN}_ws_registered"
+_CARD_URLS = f"{DOMAIN}_card_urls"
 
 
 def _frontend_hash() -> str:
@@ -45,7 +50,7 @@ def _frontend_hash() -> str:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Lädt den Grundriss, liefert das Frontend aus und registriert das Panel."""
-    data = FloorplanData(hass)
+    data = FloorplanData(hass, entry.options.get(CONF_AUTO_OFF_MINUTES, DEFAULT_AUTO_OFF_MINUTES))
     await data.async_load()
     hass.data[DOMAIN] = data
 
@@ -71,18 +76,38 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         sidebar_icon=PANEL_ICON,
         module_url=f"{STATIC_URL}/{version}/{PANEL_FILE}",
         embed_iframe=False,
-        require_admin=False,
+        require_admin=True,
         config={"version": VERSION},
     )
+
+    # Die Karte lädt auf jedem Dashboard automatisch (ohne Editor, siehe vite.card.config.ts)
+    card_url = f"{STATIC_URL}/{version}/{CARD_FILE}"
+    card_urls: set[str] = hass.data.setdefault(_CARD_URLS, set())
+    if card_url not in card_urls:
+        frontend.add_extra_js_url(hass, card_url)
+        card_urls.add(card_url)
+
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Entfernt Panel und Dienste; der Grundriss bleibt in .storage erhalten."""
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if not unloaded:
+        return False
+    hass.data[DOMAIN].selection.async_shutdown()
     _async_remove_panel(hass)
     async_remove_services(hass)
     hass.data.pop(DOMAIN, None)
     return True
+
+
+async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Übernimmt das Auto-Aus ohne Neuladen."""
+    if (data := hass.data.get(DOMAIN)) is not None:
+        data.selection.async_set_auto_off(entry.options.get(CONF_AUTO_OFF_MINUTES, DEFAULT_AUTO_OFF_MINUTES))
 
 
 def _async_remove_panel(hass: HomeAssistant) -> None:

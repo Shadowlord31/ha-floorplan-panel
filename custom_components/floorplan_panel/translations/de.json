@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Floorplan Panel",
-        "description": "Fügt den Grundriss als eigenen Eintrag in der Seitenleiste hinzu. Räume, Wände und Geräte werden danach direkt im Panel bearbeitet."
+        "description": "Richtet den Grundriss ein. Er wird im Panel „Grundriss“ (nur Administratoren) bearbeitet und als Karte „Grundriss“ in Dashboards angezeigt."
       }
     },
     "abort": {
@@ -13,15 +13,32 @@
   "services": {
     "show_room": {
       "name": "Raum zeigen",
-      "description": "Zoomt im geöffneten Grundriss-Panel auf einen Raum und öffnet seine Seitenleiste.",
+      "description": "Wählt einen Raum und schaltet seinen Raumschalter ein. Karten zoomen darauf.",
       "fields": {
-        "room": {"name": "Raum", "description": "ID oder Name des Raums."},
-        "floor": {"name": "Etage", "description": "ID der Etage (optional)."}
+        "room": {
+          "name": "Raum",
+          "description": "ID oder Name des Raums."
+        },
+        "floor": {
+          "name": "Etage",
+          "description": "ID der Etage (optional)."
+        }
       }
     },
     "reset_view": {
       "name": "Ansicht zurücksetzen",
-      "description": "Zoomt im geöffneten Grundriss-Panel wieder auf die ganze Etage."
+      "description": "Schaltet den Raumschalter aus. Karten zoomen wieder auf die ganze Etage."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Grundriss-Optionen",
+        "description": "Nach wie vielen Minuten der gewählte Raum automatisch abgewählt wird. 0 = nie.",
+        "data": {
+          "auto_off_minutes": "Auto-Aus (Minuten)"
+        }
+      }
     }
   }
 }

@@ -60,6 +60,7 @@ async def test_setup_registers_panel_and_unload_removes_it(hass: HomeAssistant) 
     panels = hass.data[frontend.DATA_PANELS]
     assert PANEL_URL_PATH in panels
     assert panels[PANEL_URL_PATH].config["_panel_custom"]["name"] == "floorplan-panel"
+    assert panels[PANEL_URL_PATH].require_admin
     assert hass.services.has_service(DOMAIN, "show_room")
 
     assert await hass.config_entries.async_unload(entry.entry_id)
@@ -143,13 +144,12 @@ async def test_save_requires_admin(hass: HomeAssistant, hass_ws_client, hass_rea
     assert msg["error"]["code"] == "unauthorized"
 
 
-async def test_show_room_service_reaches_subscribers(hass: HomeAssistant, hass_ws_client) -> None:
+async def test_plan_updated_reaches_subscribers(hass: HomeAssistant, hass_ws_client) -> None:
     await _setup(hass)
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": f"{DOMAIN}/subscribe"})
     assert (await ws.receive_json())["success"]
 
-    await hass.services.async_call(DOMAIN, "show_room", {"room": "Küche"}, blocking=True)
-    msg = await ws.receive_json()
-    assert msg["type"] == "event"
-    assert msg["event"] == {"type": "show_room", "room": "Küche", "floor": None}
+    await hass.data[DOMAIN].async_save(validate_plan({"ef": {"type": "x"}}), None)
+    events = [(await ws.receive_json())["event"] for _ in range(2)]
+    assert "plan_updated" in [e["type"] for e in events]

@@ -1,16 +1,14 @@
 /**
- * Eigene Ergänzung zum easy-floorplan-Editor: Raumart (inkl. freier Bezeichnung) und die
- * Seitenleiste pro Raum. Meldet Änderungen als `area-patch` (Teilobjekt des Raums).
+ * Eigene Ergänzung zum easy-floorplan-Editor: Raumart (inkl. freier Bezeichnung). Meldet Änderungen als `area-patch` (Teilobjekt des Raums).
  */
 import { LitElement, css, html, nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { defineElement } from "./define";
-import "./card-list-editor";
 import type { HomeAssistant } from "./ha";
 import { axisRect } from "./geometry";
 import { AREA_TYPES } from "./types";
 
-type AreaLike = { points?: { x: number; y: number }[]; type?: string; typeLabel?: string; cards?: Record<string, unknown>[] };
+type AreaLike = { points?: { x: number; y: number }[]; type?: string; typeLabel?: string };
 
 @defineElement("fp-ef-area-extras")
 export class FpEfAreaExtras extends LitElement {
@@ -60,18 +58,6 @@ export class FpEfAreaExtras extends LitElement {
                 @change=${(ev: Event) => this._resize(rect.w, Number((ev.target as HTMLInputElement).value))} /></label>
           </div>`
         : nothing}
-      <h4>Sidebar</h4>
-      <fp-card-list-editor
-        summary
-        .hass=${this.hass}
-        .cards=${a.cards}
-        heading="Karten von ${(a as { name?: string }).name ?? "Raum"}"
-        hint="Diese Karten erscheinen in der Seitenleiste, wenn der Raum angetippt wird."
-        @cards-changed=${(ev: CustomEvent<{ cards: Record<string, unknown>[] }>) => {
-          ev.stopPropagation();
-          this._patch({ cards: ev.detail.cards.length ? ev.detail.cards : undefined });
-        }}
-      ></fp-card-list-editor>
     `;
   }
 
@@ -101,9 +87,6 @@ export class FpEfAreaExtras extends LitElement {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-    }
-    h4 {
-      margin: 12px 0 4px;
     }
     .muted,
     small {

@@ -738,7 +738,7 @@ export class FloorplanCardEditor extends LitElement {
     // Re-asserted on every render while fullscreen (not just the transition):
     // idempotent via :popover-open, and it self-heals if the browser
     // force-hid the popover, e.g. across a disconnect/reconnect.
-    if (!this._fullscreen) return;
+    if (!this._fullscreen || this.panelMode) return;
     const el = this._editorEl;
     if (!el?.isConnected || typeof el.showPopover !== "function") return;
     if (!el.matches(":popover-open")) {
@@ -3352,8 +3352,8 @@ export class FloorplanCardEditor extends LitElement {
       !(floor.areas ?? []).length;
     return html`
       <div
-        class="editor ${this._fullscreen ? "fullscreen" : ""}"
-        popover=${this._fullscreen ? "manual" : nothing}
+        class="editor ${this._fullscreen ? "fullscreen" : ""} ${this.panelMode ? "embedded" : ""}"
+        popover=${this._fullscreen && !this.panelMode ? "manual" : nothing}
         @pointerdown=${this._onEditorPointerDown}
       >
         ${this._floorMenuOpen || this._addMenuOpen
@@ -3396,7 +3396,7 @@ export class FloorplanCardEditor extends LitElement {
           ${this.panelMode
             ? html`<button
                 class="apply-btn done-btn"
-                title="Änderungen speichern und zurück zur Ansicht"
+                title="Änderungen speichern"
                 @click=${() => this.dispatchEvent(new CustomEvent("ef-done", { bubbles: true, composed: true }))}
               >
                 <ha-icon icon="mdi:check-bold"></ha-icon> Fertig
@@ -5835,6 +5835,15 @@ export class FloorplanCardEditor extends LitElement {
       color: inherit;
       background: var(--card-background-color, #fff);
       overflow: hidden;
+    }
+    /* floorplan-panel: im Panel füllt der Editor nur den Panel-Bereich (kein Popover, kein fixed). */
+    .editor.fullscreen.embedded {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
     }
     /* Toolbar-icon buttons (Expand/Exit, Apply) — match the gear button's
        icon+label alignment so they read as part of the toolbar. */

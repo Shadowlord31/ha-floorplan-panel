@@ -1,18 +1,17 @@
 # Floorplan Panel für Home Assistant
 
-Eigene Home-Assistant-Integration, die einen **2D-Grundriss** der Wohnung als **eigenes
-Sidebar-Panel** anzeigt – kein Dashboard, keine Lovelace-Card.
+Eigene Home-Assistant-Integration, die einen **2D-Grundriss** der Wohnung als **Lovelace-Karte**
+(`custom:floorplan-panel-card`) anzeigt. Gezeichnet wird er im **Editor-Panel** (nur Administratoren).
 
 Der Grundriss wird vom Quellcode-Port von
 [easy-floorplan](https://github.com/Vombato/easy-floorplan) gezeichnet und bearbeitet
 (Wände, Türen, Fenster mit bis zu 4 Flügeln und Anschlag je Flügel, Rollos, Räume,
 Geräte-Icons, Möbelsymbole, Lichtschein, mehrere Etagen, Zoom auf den Raum). Ergänzt um:
 
-- Tippen auf einen Raum zoomt auf den Raum und öffnet ein **Popup** mit den
-  Geräten, Szenen und Skripten, die diesem Raum **explizit zugeordnet** sind
-  (keine automatische Übernahme aller Area-Entitäten); Steuerung direkt aus dem Popup.
+- **Ein Schalter je Raum** (`switch.grundriss_<raum>`): ein Tipp auf den Raum schaltet ihn ein und zoomt, ein erneuter Tipp schaltet aus. Mit den Schaltern und normalen HA-Karten samt Sichtbarkeitsbedingungen bauen Sie die Seitenleiste selbst.
+- `binary_sensor.grundriss_raum_aktiv`: an, solange ein Raum gewählt ist.
 - Raumarten (Zimmer, Balkon, Flur, Treppenhaus, Bad, eigene Bezeichnung).
-- Editor im Panel (nur Administratoren): öffnet im Vollbild, „Fertig“ speichert und kehrt zur Ansicht zurück.
+- Editor im Panel (nur Administratoren) mit Export und Import des ganzen Plans.
 - Einmaliger **Import** einer bestehenden `custom:easy-floorplan-card`-Konfiguration (YAML/JSON) als Entwurf.
 - Speicherung in `.storage/floorplan_panel.plan` (mit Revisionen und Verlauf in
   `.storage/floorplan_panel.history`).
@@ -33,7 +32,7 @@ Voraussetzung: Home Assistant 2024.7 oder neuer.
 3. **Floorplan Panel** in HACS suchen und **Herunterladen** (neueste Version).
 4. Home Assistant **neu starten** (*Einstellungen → System → Neu starten*).
 5. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Floorplan Panel* wählen und bestätigen.
-6. In der Seitenleiste erscheint der Eintrag **Grundriss**.
+6. In der Seitenleiste erscheint der Editor **Grundriss** (nur für Administratoren). Die Karte `floorplan-panel-card` wird automatisch geladen.
 
 ### Manuell
 
@@ -51,35 +50,43 @@ Grundriss bleibt erhalten.
 ### Erste Schritte
 
 - Ist noch nichts gezeichnet, bietet das Panel an, den **Editor** zu öffnen oder einen
-  **Beispiel-Grundriss** zu laden (frei erfunden, zum Ausprobieren). Nur Administratoren sehen diese Knöpfe.
-- Mit dem Stift-Symbol oben rechts öffnet sich der **Editor**: zeichnen, Entitäten zuordnen, pro Raum die
-  Seitenleiste pflegen; „Import“ übernimmt die Konfiguration einer vorhandenen easy-floorplan-Karte als Entwurf.
-- **Übersicht-Karten:** Ohne aktiven Raum zeigt die feste Seitenleiste eine Raumliste. Administratoren pflegen dort über „Übersicht-Karten" eine Liste von Lovelace-Karten (`settings.sidebarCards`): Typ aus einer kuratierten Liste oder Custom Card wählen, mit dem Editor der Karte bearbeiten (YAML nur als Fallback), umsortieren, entfernen.
-- **Raum-Karten:** Jeder Raum hat im Editor („Room type & sidebar“) eine eigene Kartenliste (`area.cards`), bedient mit demselben Karten-Editor wie die Übersicht. Ein Tipp auf den Raum zeigt genau diese Karten. Alte Geräte-/Szenen-Listen (`sidebar`) werden einmalig in eine `entities`-Karte umgewandelt.
-- **Kiosk-Modus:** `<Panel-URL>?kiosk` blendet die Kopfzeile samt Menü- und Bearbeiten-Knopf aus; Grundriss und Seitenleiste füllen den Bildschirm. Auch die HA-eigene Seitenleiste wird ausgeblendet (solange das Panel offen ist).
-- Pro Raum legen Sie fest, welche Geräte, Szenen und Skripte im Popup erscheinen.
+  **Beispiel-Grundriss** zu laden (frei erfunden, zum Ausprobieren).
+- Im Editor zeichnen und Entitäten zuordnen; „Import“ übernimmt die Konfiguration einer vorhandenen easy-floorplan-Karte als Entwurf. Über der Zeichenfläche liegen **Plan exportieren** und **Plan importieren** (ganzer Plan als JSON-Datei).
+- Die Karte im Dashboard hinzufügen (YAML, ein Eintrag genügt):
+
+  ```yaml
+  type: custom:floorplan-panel-card
+  ```
+
+  Die Karte lädt den Plan selbst und aktualisiert sich nach jedem Speichern im Editor. Sie ist für **ein** Dashboard gedacht: der gewählte Raum ist ein globaler Zustand.
+- **Raum-Schalter:** Jeder Raum ohne eigene `tap_action` bekommt `switch.grundriss_<raum>` (Name „Grundriss <Raumname>“). Räume mit eigener `tap_action` (auch `none`) bekommen keinen; `hold_action`/`double_tap_action` allein ändern das nicht. Es ist höchstens ein Schalter an; nach einem Neustart sind alle aus. Schalten per Automation oder Dienst zoomt die Karte ebenfalls. Die `entity_id` bleibt beim Umbenennen eines Raums gleich; ein gelöschter und neu gezeichneter Raum mit gleichem Namen bekommt wieder dieselbe.
+- **Seitenleiste selbst bauen:** Zum Beispiel eine `conditional`-Karte oder die Sichtbarkeit einer Karte mit Bedingung „Entität ist an“ auf `switch.grundriss_kueche`, und `binary_sensor.grundriss_raum_aktiv` für die Übersicht.
+- **Auto-Aus:** *Einstellungen → Geräte & Dienste → Floorplan Panel → Konfigurieren*: Minuten bis der Raum von selbst abgewählt wird (Standard 5, `0` = nie).
+- Die Belegungsfarbe eines Raums (`area.entity`) funktioniert unverändert.
+- Altdaten der früheren Seitenleiste (`area.cards`, `settings.sidebarCards`) werden nicht mehr angezeigt, aber beim Speichern nicht gelöscht.
 - Der Plan wird in `.storage/floorplan_panel.plan` gespeichert und ist Teil Ihres
   Home-Assistant-Backups.
 - Grundrisse im früheren eigenen Format (bis v0.19) werden seit v0.20.0 nicht mehr gelesen; sie erscheinen als
   leerer Grundriss. Über den Import (oder aus dem Verlauf der Konfiguration) lässt sich neu aufbauen.
+- **Hinweis zu v0.27:** Die Seitenleiste des Panels und der Kiosk-Modus sind entfallen. Nach dem Update Home Assistant neu starten.
 
 ## Dienste
 
 | Dienst | Wirkung |
 | --- | --- |
-| `floorplan_panel.show_room` | Zoomt im offenen Panel (Ansicht, nicht im Editor) auf einen Raum (`room`: ID oder Name, optional `floor`) und öffnet das Popup |
-| `floorplan_panel.reset_view` | Zoomt zurück auf die ganze Etage und schließt das Popup |
+| `floorplan_panel.show_room` | Schaltet den Raum-Schalter ein (`room`: ID oder Name, optional `floor`); die Karte zoomt darauf. Unbekannter Raum: Fehlermeldung |
+| `floorplan_panel.reset_view` | Schaltet den gewählten Raum aus; die Karte zoomt zurück auf die ganze Etage |
 
 ## Entwicklung
 
 Das Frontend liegt als TypeScript/Lit-Quelltext in `frontend/` und wird nach
-`custom_components/floorplan_panel/frontend/floorplan-panel.js` gebaut (die gebaute Datei ist
+`custom_components/floorplan_panel/frontend/floorplan-panel.js` (Editor-Panel) und `floorplan-card.js` (Karte) gebaut (die gebaute Datei ist
 eingecheckt, damit HACS sie direkt ausliefern kann):
 
 ```bash
 cd frontend
 npm install
-npm run build      # einmalig
+npm run build      # beide Bundles (Panel und Karte)
 npm run watch      # beim Entwickeln
 npm test           # Unit-Tests
 ```

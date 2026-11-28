@@ -618,10 +618,11 @@ export class FloorplanCard extends LitElement {
    */
   private _goToFloor(floors: readonly Floor[], id: string): void {
     const wasSameFloor = this._activeFloorId === id;
+    const leftFloorId = this._activeFloorId;
     this._activeFloorId = id;
     lastViewedFloor.set(floorMemoryKey(floors), id);
     // floorplan-panel: tell the host the zoomed room is gone, so its sidebar returns to the overview
-    if (this._zoomedAreaId) this._emitAreaTap(this._zoomedAreaId, false);
+    if (this._zoomedAreaId) this._emitAreaTap(this._zoomedAreaId, false, leftFloorId);
     this._zoomedAreaId = undefined;
 
     if (wasSameFloor || !this.hass || !this._config?.historyReplay?.enabled) return;
@@ -653,10 +654,10 @@ export class FloorplanCard extends LitElement {
     this._emitAreaTap(id, false);
   }
 
-  private _emitAreaTap(areaId: string, zoomed: boolean): void {
+  private _emitAreaTap(areaId: string, zoomed: boolean, floorId: string | undefined = this._activeFloorId): void {
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
-        detail: { areaId, floorId: this._activeFloorId, zoomed },
+        detail: { areaId, floorId, zoomed },
         bubbles: true,
         composed: true,
       }),
@@ -1495,7 +1496,7 @@ export class FloorplanCard extends LitElement {
                 class="zoom-out"
                 title="Zoom out"
                 aria-label="Zoom out"
-                @click=${() => (this._zoomedAreaId = undefined)}
+                @click=${() => this.resetView()}
               >
                 <ha-icon icon="mdi:magnify-minus-outline"></ha-icon>
               </button>`

@@ -8,9 +8,11 @@ import voluptuous as vol
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN, SIGNAL_EVENT
+from .rooms import plan_rooms
 from .schema import validate_plan
 from .storage import FloorplanData, RevisionConflict, load_sample
 
@@ -18,7 +20,7 @@ from .storage import FloorplanData, RevisionConflict, load_sample
 @callback
 def async_register_commands(hass: HomeAssistant) -> None:
     """Registriert die Befehle (nur einmal pro HA-Lauf, siehe __init__.py)."""
-    for command in (ws_get, ws_save, ws_load_sample, ws_history_list, ws_history_restore, ws_subscribe):
+    for command in (ws_get, ws_rooms, ws_save, ws_load_sample, ws_history_list, ws_history_restore, ws_subscribe):
         websocket_api.async_register_command(hass, command)
 
 
@@ -36,6 +38,21 @@ def ws_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg:
     if (data := _data(hass, connection, msg)) is None:
         return
     connection.send_result(msg["id"], {"plan": data.plan, "revision": data.revision})
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/rooms"})
+@callback
+def ws_rooms(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Räume mit Schalter-Entität: damit ordnet die Karte Raum und Schalter zu."""
+    if (data := _data(hass, connection, msg)) is None:
+        return
+    registry = er.async_get(hass)
+    rooms = []
+    for room in plan_rooms(data.plan):
+        entity_id = registry.async_get_entity_id("switch", DOMAIN, room.unique_id)
+        if entity_id:
+            rooms.append({"floor": room.floor_id, "room": room.room_id, "entity_id": entity_id})
+    connection.send_result(msg["id"], {"rooms": rooms})
 
 
 @websocket_api.websocket_command(
@@ -109,7 +126,7 @@ async def ws_history_restore(
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/subscribe"})
 @callback
 def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Meldet Ereignisse an offene Panels: gespeicherte Änderungen und Dienstaufrufe."""
+    """Meldet plan_updated und rooms_updated an Panel und Karten."""
 
     @callback
     def forward(event: dict[str, Any]) -> None:
