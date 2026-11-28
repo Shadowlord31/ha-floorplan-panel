@@ -3,7 +3,7 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ft = globalThis, we = Ft.ShadowRoot && (Ft.ShadyCSS === void 0 || Ft.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, _e = Symbol(), We = /* @__PURE__ */ new WeakMap();
+const Dt = globalThis, we = Dt.ShadowRoot && (Dt.ShadyCSS === void 0 || Dt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, _e = Symbol(), We = /* @__PURE__ */ new WeakMap();
 let Yn = class {
   constructor(e, n, i) {
     if (this._$cssResult$ = !0, i !== _e) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -29,10 +29,10 @@ const Wt = (t) => new Yn(typeof t == "string" ? t : t + "", void 0, _e), Nt = (t
     throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(r) + t[o + 1], t[0]);
   return new Yn(n, t, _e);
-}, Fi = (t, e) => {
+}, Di = (t, e) => {
   if (we) t.adoptedStyleSheets = e.map((n) => n instanceof CSSStyleSheet ? n : n.styleSheet);
   else for (const n of e) {
-    const i = document.createElement("style"), r = Ft.litNonce;
+    const i = document.createElement("style"), r = Dt.litNonce;
     r !== void 0 && i.setAttribute("nonce", r), i.textContent = n.cssText, t.appendChild(i);
   }
 }, qe = we ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((e) => {
@@ -75,7 +75,7 @@ const { is: Ui, defineProperty: ji, getOwnPropertyDescriptor: Bi, getOwnProperty
   return n;
 } }, xe = (t, e) => !Ui(t, e), Ke = { attribute: !0, type: String, converter: qt, reflect: !1, useDefault: !1, hasChanged: xe };
 Symbol.metadata ??= Symbol("metadata"), Xt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let ft = class extends HTMLElement {
+let yt = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
   }
@@ -156,7 +156,7 @@ let ft = class extends HTMLElement {
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Fi(e, this.constructor.elementStyles), e;
+    return Di(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -256,15 +256,15 @@ let ft = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-ft.elementStyles = [], ft.shadowRootOptions = { mode: "open" }, ft[Tt("elementProperties")] = /* @__PURE__ */ new Map(), ft[Tt("finalized")] = /* @__PURE__ */ new Map(), Gi?.({ ReactiveElement: ft }), (Xt.reactiveElementVersions ??= []).push("2.1.2");
+yt.elementStyles = [], yt.shadowRootOptions = { mode: "open" }, yt[Tt("elementProperties")] = /* @__PURE__ */ new Map(), yt[Tt("finalized")] = /* @__PURE__ */ new Map(), Gi?.({ ReactiveElement: yt }), (Xt.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ke = globalThis, Ge = (t) => t, Vt = ke.trustedTypes, Xe = Vt ? Vt.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, Jn = "$lit$", Y = `lit$${Math.random().toFixed(9).slice(2)}$`, Qn = "?" + Y, Xi = `<${Qn}>`, at = document, It = () => at.createComment(""), Rt = (t) => t === null || typeof t != "object" && typeof t != "function", Se = Array.isArray, Zi = (t) => Se(t) || typeof t?.[Symbol.iterator] == "function", oe = `[ 	
+const ke = globalThis, Ge = (t) => t, Vt = ke.trustedTypes, Xe = Vt ? Vt.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, Jn = "$lit$", Y = `lit$${Math.random().toFixed(9).slice(2)}$`, Qn = "?" + Y, Xi = `<${Qn}>`, lt = document, It = () => lt.createComment(""), Rt = (t) => t === null || typeof t != "object" && typeof t != "function", Se = Array.isArray, Zi = (t) => Se(t) || typeof t?.[Symbol.iterator] == "function", oe = `[ 	
 \f\r]`, kt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ze = /-->/g, Ye = />/g, nt = RegExp(`>|${oe}(?:([^\\s"'>=/]+)(${oe}*=${oe}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Je = /'/g, Qe = /"/g, ti = /^(?:script|style|textarea|title)$/i, ei = (t) => (e, ...n) => ({ _$litType$: t, strings: e, values: n }), S = ei(1), $ = ei(2), K = Symbol.for("lit-noChange"), y = Symbol.for("lit-nothing"), tn = /* @__PURE__ */ new WeakMap(), ot = at.createTreeWalker(at, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Je = /'/g, Qe = /"/g, ti = /^(?:script|style|textarea|title)$/i, ei = (t) => (e, ...n) => ({ _$litType$: t, strings: e, values: n }), S = ei(1), $ = ei(2), K = Symbol.for("lit-noChange"), y = Symbol.for("lit-nothing"), tn = /* @__PURE__ */ new WeakMap(), ot = lt.createTreeWalker(lt, 129);
 function ni(t, e) {
   if (!Se(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return Xe !== void 0 ? Xe.createHTML(e) : e;
@@ -314,7 +314,7 @@ class Ot {
     }
   }
   static createElement(e, n) {
-    const i = at.createElement("template");
+    const i = lt.createElement("template");
     return i.innerHTML = e, i;
   }
 }
@@ -335,7 +335,7 @@ class Ji {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: n }, parts: i } = this._$AD, r = (e?.creationScope ?? at).importNode(n, !0);
+    const { el: { content: n }, parts: i } = this._$AD, r = (e?.creationScope ?? lt).importNode(n, !0);
     ot.currentNode = r;
     let o = ot.nextNode(), s = 0, a = 0, l = i[0];
     for (; l !== void 0; ) {
@@ -345,7 +345,7 @@ class Ji {
       }
       s !== l?.index && (o = ot.nextNode(), s++);
     }
-    return ot.currentNode = at, r;
+    return ot.currentNode = lt, r;
   }
   p(e) {
     let n = 0;
@@ -380,7 +380,7 @@ class _t {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== y && Rt(this._$AH) ? this._$AA.nextSibling.data = e : this.T(at.createTextNode(e)), this._$AH = e;
+    this._$AH !== y && Rt(this._$AH) ? this._$AA.nextSibling.data = e : this.T(lt.createTextNode(e)), this._$AH = e;
   }
   $(e) {
     const { values: n, _$litType$: i } = e, r = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = Ot.createElement(ni(i.h, i.h[0]), this.options)), i);
@@ -493,7 +493,7 @@ const sr = (t, e, n) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const Ae = globalThis;
-let Q = class extends ft {
+let Q = class extends yt {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -556,7 +556,7 @@ function M(t) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function lt(t) {
+function ct(t) {
   return M({ ...t, state: !0, attribute: !1 });
 }
 function Yt(t) {
@@ -623,7 +623,7 @@ const rn = (t, e, n) => {
   const i = /* @__PURE__ */ new Map();
   for (let r = e; r <= n; r++) i.set(t[r], r);
   return i;
-}, yt = Jt(class extends Qt {
+}, gt = Jt(class extends Qt {
   constructor(t) {
     if (super(t), t.type !== cr.CHILD) throw Error("repeat() can only be used in text expressions");
   }
@@ -1055,7 +1055,7 @@ function Hr(t, e = {}) {
   const n = e.numericSteps ?? 0;
   return !(n > 0) || t.length < 3 || !ai(t) ? t : Nr(t, n, e.maxGapMs ?? Pr);
 }
-function Dr(t, e = {}) {
+function Fr(t, e = {}) {
   if (!(e.numericSteps ?? 0) || t.length === 0) return t;
   const n = /* @__PURE__ */ new Map();
   for (const r of t) {
@@ -1067,7 +1067,7 @@ function Dr(t, e = {}) {
     for (const o of Hr(r, e)) i.add(o);
   return t.filter((r) => i.has(r));
 }
-function Fr(t, e) {
+function Dr(t, e) {
   if (!(e > 2) || t.length <= e || !ai(t)) return t;
   const n = t.map((s) => Me(s.newState)), i = /* @__PURE__ */ new Set([0, t.length - 1]);
   for (let s = 0; s < t.length; s++)
@@ -1116,7 +1116,7 @@ class Ur {
     const a = i.hass ?? this._context?.hass, l = i.watched ?? this._context?.watched, u = (a && Array.isArray(l) ? await this._loadFromHass(a, e, n, l) : await this._loader(e, n, { ...this._context, ...i, hass: a, watched: l })).slice().sort((h, f) => h.timestamp - f.timestamp).map((h) => ({
       ...h,
       attributes: h.attributes ?? {}
-    })), p = Dr(u, { numericSteps: i.numericSteps });
+    })), p = Fr(u, { numericSteps: i.numericSteps });
     if (r === this._loadCommitId) {
       if (this._cache.set(s, p), this._cache.size > this._maxCacheEntries) {
         const h = this._cache.keys().next().value;
@@ -1328,7 +1328,7 @@ class Ur {
     return r < this._events.length ? this._events[r] : void 0;
   }
 }
-var jr = Object.defineProperty, Br = Object.getOwnPropertyDescriptor, ct = (t, e, n, i) => {
+var jr = Object.defineProperty, Br = Object.getOwnPropertyDescriptor, dt = (t, e, n, i) => {
   for (var r = i > 1 ? void 0 : i ? Br(e, n) : e, o = t.length - 1, s; o >= 0; o--)
     (s = t[o]) && (r = (i ? s(e, n, r) : s(r)) || r);
   return i && r && jr(e, n, r), r;
@@ -1399,7 +1399,7 @@ let V = class extends Q {
       n ? n.push(e) : t.set(e.entityId, [e]);
     }
     for (const [e, n] of t)
-      t.set(e, Fr(n, V.MAX_MARKERS_PER_LANE));
+      t.set(e, Dr(n, V.MAX_MARKERS_PER_LANE));
     return t;
   }
   /**
@@ -1771,25 +1771,25 @@ V.styles = Nt`
     }
     .timeline-empty { font-size: 12px; color: var(--secondary-text-color, #666); }
   `;
-ct([
+dt([
   M({ attribute: !1 })
 ], V.prototype, "events", 2);
-ct([
+dt([
   M({ type: Number })
 ], V.prototype, "startTime", 2);
-ct([
+dt([
   M({ type: Number })
 ], V.prototype, "endTime", 2);
-ct([
+dt([
   M({ type: Number })
 ], V.prototype, "currentTime", 2);
-ct([
+dt([
   M({ type: Boolean })
 ], V.prototype, "expanded", 2);
-ct([
-  lt()
+dt([
+  ct()
 ], V.prototype, "_hidden", 2);
-V = ct([
+V = dt([
   Yt("easy-floorplan-history-timeline")
 ], V);
 const an = -6, Wr = 6, li = 0.45, ge = 1, qr = "scale", Vr = "dim", ln = 0.92, cn = 80, dn = 260, Kr = 0.25, Gr = 4, Xr = 10, Zr = 1, ci = 14, Yr = 3, Jr = 140, Qr = "var(--fp-skin-glow, #ffd9a0)", hn = 0.18, me = 0.6, pn = 0.5, un = 0.45, ts = 0.5, es = 14, di = 34, fn = 34, ns = 16, hi = 80, pi = 0, ui = 360, is = "var(--fp-skin-furniture, #9e9e9e)", yn = 1e3, gn = 600;
@@ -1816,7 +1816,7 @@ function os(t) {
     return e.add(r), r === n.id ? n : { ...n, id: r };
   });
 }
-function $t(t) {
+function at(t) {
   return t.floors && t.floors.length ? os(t.floors.map(ss)) : [
     {
       id: "floor_main",
@@ -2021,10 +2021,10 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   "cubicle",
   "stall",
   "dusche"
-], Ds = {
+], Fs = {
   w: 100,
   h: 100
-}, Fs = [
+}, Ds = [
   {
     path: [
       [
@@ -2067,8 +2067,8 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   name: zs,
   category: Ns,
   keywords: Hs,
-  size: Ds,
-  parts: Fs
+  size: Fs,
+  parts: Ds
 }, js = "desk", Bs = "desk", Ws = "living", qs = [
   "office",
   "workstation"
@@ -2473,7 +2473,7 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   keywords: Lo,
   size: Po,
   parts: zo
-}, Ho = "plant", Do = "plant", Fo = "living", Uo = [
+}, Ho = "plant", Fo = "plant", Do = "living", Uo = [
   "pot",
   "tree",
   "greenery"
@@ -2516,8 +2516,8 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   }
 ], qo = {
   id: Ho,
-  name: Do,
-  category: Fo,
+  name: Fo,
+  category: Do,
   keywords: Uo,
   size: jo,
   footprint: Bo,
@@ -2854,10 +2854,10 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
 }, Pa = "stairs", za = "stairs", Na = "utility", Ha = [
   "steps",
   "staircase"
-], Da = {
+], Fa = {
   w: 90,
   h: 170
-}, Fa = [
+}, Da = [
   {
     rect: [
       0,
@@ -2917,8 +2917,8 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   name: za,
   category: Na,
   keywords: Ha,
-  size: Da,
-  parts: Fa
+  size: Fa,
+  parts: Da
 }, ja = "stove", Ba = "stove", Wa = "kitchen", qa = [
   "cooker",
   "hob",
@@ -3214,7 +3214,7 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   keywords: Ol,
   size: Ll,
   parts: Pl
-}, Nl = "waterHeater", Hl = "water heater", Dl = "utility", Fl = [
+}, Nl = "waterHeater", Hl = "water heater", Fl = "utility", Dl = [
   "boiler",
   "cylinder",
   "tank"
@@ -3242,8 +3242,8 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
 ], Wl = {
   id: Nl,
   name: Hl,
-  category: Dl,
-  keywords: Fl,
+  category: Fl,
+  keywords: Dl,
   size: Ul,
   footprint: jl,
   parts: Bl
@@ -3261,7 +3261,7 @@ const as = "airHandler", ls = "air handler", cs = "utility", ds = [
   detail: { width: 1.5, opacity: 0.7, fillOpacity: 0 },
   hint: { width: 1, opacity: 0.6, fillOpacity: 0 },
   solid: { width: 0, opacity: 0.7, fillOpacity: 1 }
-}), Vl = [0, 0, 100, 100], Kl = 64, fi = 256, Gl = 256, Xl = 0.25, vn = 8, X = (t) => typeof t == "number" && Number.isFinite(t) ? t : null, gt = (t, e, n) => Math.min(n, Math.max(e, t));
+}), Vl = [0, 0, 100, 100], Kl = 64, fi = 256, Gl = 256, Xl = 0.25, vn = 8, X = (t) => typeof t == "number" && Number.isFinite(t) ? t : null, mt = (t, e, n) => Math.min(n, Math.max(e, t));
 function J(t, e) {
   if (!Array.isArray(t) || t.length !== e) return null;
   const n = [];
@@ -3296,13 +3296,13 @@ function Jl(t) {
   }
   return e[0]?.[0] !== "M" ? null : e;
 }
-function pt(t, e) {
-  const n = Ie($n, t.role) ? t.role : e, i = $n[n], r = X(t.width), o = X(t.opacity), s = X(t.fillOpacity), a = Array.isArray(t.dash) ? t.dash.map(X) : null, l = a && a.length && a.length <= 8 && a.every((c) => c !== null) ? a.map((c) => gt(c, 0, 100)) : void 0;
+function ut(t, e) {
+  const n = Ie($n, t.role) ? t.role : e, i = $n[n], r = X(t.width), o = X(t.opacity), s = X(t.fillOpacity), a = Array.isArray(t.dash) ? t.dash.map(X) : null, l = a && a.length && a.length <= 8 && a.every((c) => c !== null) ? a.map((c) => mt(c, 0, 100)) : void 0;
   return {
     role: n,
-    width: r === null ? i.width : n === "solid" ? gt(r, 0, vn) : gt(r, Xl, vn),
-    opacity: o === null ? i.opacity : gt(o, 0, 1),
-    fillOpacity: s === null ? i.fillOpacity : gt(s, 0, 1),
+    width: r === null ? i.width : n === "solid" ? mt(r, 0, vn) : mt(r, Xl, vn),
+    opacity: o === null ? i.opacity : mt(o, 0, 1),
+    fillOpacity: s === null ? i.fillOpacity : mt(s, 0, 1),
     dash: l
   };
 }
@@ -3311,7 +3311,7 @@ function wn(t) {
   const e = t, n = e.space === "square" ? "square" : "box";
   if ("line" in e) {
     const i = J(e.line, 4);
-    return i ? { kind: "line", a: [i[0], i[1]], b: [i[2], i[3]], space: n, style: pt(e, "line") } : null;
+    return i ? { kind: "line", a: [i[0], i[1]], b: [i[2], i[3]], space: n, style: ut(e, "line") } : null;
   }
   if ("rect" in e) {
     const i = J(e.rect, 4);
@@ -3323,12 +3323,12 @@ function wn(t) {
       h: i[3],
       rx: Math.max(0, X(e.rx) ?? 0),
       space: n,
-      style: pt(e, "body")
+      style: ut(e, "body")
     };
   }
   if ("circle" in e) {
     const i = J(e.circle, 3);
-    return !i || i[2] < 0 ? null : { kind: "circle", cx: i[0], cy: i[1], r: i[2], space: n, style: pt(e, "line") };
+    return !i || i[2] < 0 ? null : { kind: "circle", cx: i[0], cy: i[1], r: i[2], space: n, style: ut(e, "line") };
   }
   if ("ellipse" in e) {
     const i = J(e.ellipse, 4);
@@ -3339,16 +3339,16 @@ function wn(t) {
       rx: i[2],
       ry: i[3],
       space: n,
-      style: pt(e, "line")
+      style: ut(e, "line")
     };
   }
   if ("polygon" in e || "polyline" in e) {
     const i = "polygon" in e, r = Zl(i ? e.polygon : e.polyline);
-    return r ? { kind: "poly", closed: i, pts: r, space: n, style: pt(e, i ? "body" : "line") } : null;
+    return r ? { kind: "poly", closed: i, pts: r, space: n, style: ut(e, i ? "body" : "line") } : null;
   }
   if ("path" in e) {
     const i = Jl(e.path);
-    return i ? { kind: "path", cmds: i, space: n, style: pt(e, "line") } : null;
+    return i ? { kind: "path", cmds: i, space: n, style: ut(e, "line") } : null;
   }
   return null;
 }
@@ -3379,7 +3379,7 @@ function tc(t) {
   if (t && typeof t == "object" && "repeat" in t) {
     const n = t, i = X(n.repeat), r = J(n.step, 2), o = wn(n.part);
     if (i === null || !r || !o) return [];
-    const s = gt(Math.round(i), 1, Kl);
+    const s = mt(Math.round(i), 1, Kl);
     return Array.from({ length: s }, (a, l) => Ql(o, r[0] * l, r[1] * l));
   }
   const e = wn(t);
@@ -3696,7 +3696,7 @@ function bc(t, e) {
   const i = mc(t, e);
   return An.set(t, { openings: e, out: i }), i;
 }
-const D = 8, $c = 0.05, Mt = "—";
+const F = 8, $c = 0.05, Mt = "—";
 function zt(t, e) {
   if (!e || !t) return Mt;
   const n = t.states[e];
@@ -3711,7 +3711,7 @@ function vc(t, e, n) {
 function wc(t) {
   const e = /* @__PURE__ */ new Set();
   (t.sunDimming || t.sunlight && !ne(t)) && e.add("sun.sun");
-  for (const n of $t(t)) {
+  for (const n of at(t)) {
     for (const i of n.openings) {
       i.entity && e.add(i.entity), i.shutterEntity && e.add(i.shutterEntity), i.secondaryEntity && e.add(i.secondaryEntity);
       for (const r of i.extraEntities ?? []) r && e.add(r);
@@ -3838,9 +3838,9 @@ function Ec(t, e, n, i, r) {
   };
 }
 function vi(t, e, n, i) {
-  if (F(t) === "fixed") return 0;
+  if (D(t) === "fixed") return 0;
   const r = Math.max(0, Math.min(1, e)), o = Math.max(0, Math.min(1, n ?? e));
-  if (F(t) === "swing") {
+  if (D(t) === "swing") {
     const s = Ht(t);
     if (s > 2) {
       let a = r + o;
@@ -3849,8 +3849,8 @@ function vi(t, e, n, i) {
     }
     return s === 2 ? (r + o) / 2 : r * He(t);
   }
-  if (F(t) === "awning") return r;
-  switch (De(t)) {
+  if (D(t) === "awning") return r;
+  switch (Fe(t)) {
     case "biparting":
       return (r + o) / 2;
     case "biparting-bypass":
@@ -3861,7 +3861,7 @@ function vi(t, e, n, i) {
   }
 }
 function Tc(t, e, n, i, r) {
-  return i !== void 0 && i <= 0 ? [0, 0] : Li(t) && F(t) !== "roll" ? [0, 1] : Cc(t, e, n, r);
+  return i !== void 0 && i <= 0 ? [0, 0] : Li(t) && D(t) !== "roll" ? [0, 1] : Cc(t, e, n, r);
 }
 function Cc(t, e, n, i) {
   const r = vi(t, e, n, i), o = [(1 - r) / 2, (1 + r) / 2];
@@ -3869,7 +3869,7 @@ function Cc(t, e, n, i) {
     const c = [0, r];
     return t.flipH ? [1 - c[1], 1 - c[0]] : c;
   }
-  if (F(t) !== "swing" || Ht(t) !== 2) return o;
+  if (D(t) !== "swing" || Ht(t) !== 2) return o;
   const s = Math.max(0, Math.min(1, e)), a = Math.max(0, Math.min(1, n ?? e)), l = [0.5 - s / 2, 0.5 + a / 2];
   return t.flipH ? [1 - l[1], 1 - l[0]] : l;
 }
@@ -3906,7 +3906,7 @@ function wi(t, e, n) {
     const h = (m) => ({ x: o.x1 + s * m, y: o.y1 + a * m });
     let f = 0, b = 0;
     const g = (m, w) => {
-      if ((w - m) * c < D / 2) return;
+      if ((w - m) * c < F / 2) return;
       const A = h(m), d = h(w);
       r.push({ id: `${o.id}#${b++}`, x1: A.x, y1: A.y, x2: d.x, y2: d.y });
     };
@@ -3919,7 +3919,7 @@ function wi(t, e, n) {
 function _i(t, e, n, i) {
   const r = i.filter((p) => {
     const h = Pe(t, e, p);
-    return h < n && h > D;
+    return h < n && h > F;
   });
   if (!r.length) return;
   const o = n * 1.01, s = [
@@ -3980,7 +3980,7 @@ function Ic(t, e, n, i, r, o) {
       };
   });
   if (!s.some((l) => l !== void 0)) return y;
-  const a = D;
+  const a = F;
   return $`
     <defs>
       <mask id=${r} maskUnits="userSpaceOnUse"
@@ -4007,7 +4007,7 @@ function Ic(t, e, n, i, r, o) {
     </defs>`;
 }
 function Rc(t, e, n, i, r = Pt) {
-  const o = D;
+  const o = F;
   return $`
     <defs>
       <mask id=${i} maskUnits="userSpaceOnUse"
@@ -4124,10 +4124,10 @@ function Hc(t) {
   const e = t.labelPosition;
   return e === "left" || e === "right" ? e : "below";
 }
-function Dc(t) {
+function Fc(t) {
   return Math.min(40, Math.max(8, L(t, zc)));
 }
-function Fc(t, e) {
+function Dc(t, e) {
   if (!t.disableLabelColor) return e;
   if (t.useCustomLabelColor)
     return P(t.labelCustomColor) ?? void 0;
@@ -4136,7 +4136,7 @@ function Uc(t) {
   return Math.min(40, Math.max(8, L(t, ci)));
 }
 function jc(t) {
-  return Math.min(Cr, Math.max(2, L(t, D)));
+  return Math.min(Cr, Math.max(2, L(t, F)));
 }
 function Bc(t) {
   return t === void 0 ? "" : `stroke-width:${jc(t)};`;
@@ -4466,32 +4466,32 @@ function $d(t, e) {
   let o = Math.round(Math.min(n * 0.46, r));
   return o % 2 !== n % 2 && (o -= 1), Math.max(6, o);
 }
-function F(t) {
+function D(t) {
   return t.motion ?? "swing";
 }
 function He(t) {
-  if (F(t) !== "swing" || Ei(t) !== "single") return 1;
+  if (D(t) !== "swing" || Ei(t) !== "single") return 1;
   const e = t.sashSpan;
   return typeof e != "number" || !Number.isFinite(e) ? 1 : Math.max($c, Math.min(1, e));
 }
 function Si(t) {
-  const e = t.type === "door" && F(t) === "swing";
+  const e = t.type === "door" && D(t) === "swing";
   return t.invert ? !e : e;
 }
 function vd(t) {
   return { sx: t.flipH ? -1 : 1, sy: t.flipV ? -1 : 1 };
 }
-function De(t) {
-  return F(t) === "slide" ? t.sliderStyle ?? "single" : "single";
+function Fe(t) {
+  return D(t) === "slide" ? t.sliderStyle ?? "single" : "single";
 }
 function wd(t) {
   return t === "biparting" || t === "biparting-bypass" || t === "converging";
 }
 function _d(t) {
-  return F(t) === "swing" ? Ht(t) >= 2 : wd(De(t));
+  return D(t) === "swing" ? Ht(t) >= 2 : wd(Fe(t));
 }
 function Ht(t) {
-  if (F(t) !== "swing") return 1;
+  if (D(t) !== "swing") return 1;
   switch (Ei(t)) {
     case "double":
       return 2;
@@ -4513,12 +4513,12 @@ function Ln(t) {
   return t === "window" ? "double" : "single";
 }
 function Ei(t) {
-  return F(t) === "swing" ? t.sash ?? Ln(t.type) : Ln(t.type);
+  return D(t) === "swing" ? t.sash ?? Ln(t.type) : Ln(t.type);
 }
 function Pn(t) {
   return t.shutterStyle === "roll" || t.shutterStyle === "swing" ? t.shutterStyle : t.shutterEntity?.split(".")[0] === "binary_sensor" ? "swing" : "roll";
 }
-function mt(t, e = !1) {
+function bt(t, e = !1) {
   if (!t || xt(t.state)) return 0;
   const n = t.attributes?.current_position;
   if (typeof n == "number" && Number.isFinite(n)) {
@@ -4529,7 +4529,7 @@ function mt(t, e = !1) {
   return (e ? !i : i) ? 1 : 0;
 }
 function he(t, e = !1) {
-  return !t || xt(t.state) ? !1 : mt(t, e) > 0 || t.state === "opening" || t.state === "closing";
+  return !t || xt(t.state) ? !1 : bt(t, e) > 0 || t.state === "opening" || t.state === "closing";
 }
 const kd = 3;
 function Sd(t, e) {
@@ -4640,7 +4640,7 @@ function Rd(t, e, n, i, r = 1, o = n, s = i) {
         </g>
       </g>`;
 }
-const Ci = 22, Nn = 14, Hn = 22, Dn = 15;
+const Ci = 22, Nn = 14, Hn = 22, Fn = 15;
 function Mi(t, e = 0) {
   const n = t.flipV ? -1 : 1, i = t.angle * Math.PI / 180, r = { x: -Math.sin(i) * n, y: Math.cos(i) * n };
   return e === 90 ? { x: -r.y, y: r.x } : e === 180 ? { x: -r.x, y: -r.y } : e === 270 ? { x: r.y, y: -r.x } : r;
@@ -4652,7 +4652,7 @@ function Ii(t, e = Ci) {
 function Od(t) {
   return !!(t.entity && t.shutterEntity) && (t.showShutterIcon ?? !0);
 }
-const Ld = { on: "mdi:window-shutter-open", off: "mdi:window-shutter" }, Fn = {
+const Ld = { on: "mdi:window-shutter-open", off: "mdi:window-shutter" }, Dn = {
   door: { on: "mdi:door-open", off: "mdi:door-closed" },
   window: { on: "mdi:window-open", off: "mdi:window-closed" }
 };
@@ -4683,21 +4683,21 @@ function Nd(t, e, n, i) {
     t.icon,
     e,
     n,
-    Fn[t.type] ?? Fn.door,
+    Dn[t.type] ?? Dn.door,
     i
   );
 }
 function Hd(t) {
   return Ii(t, -Ci);
 }
-function Dd(t, e = 0) {
+function Fd(t, e = 0) {
   const n = Mi(t, e);
   return { x: -n.x, y: -n.y };
 }
-function Fd(t, e) {
-  const { color: n, open: i = !0, active: r = !1, accent: o = N } = e, s = t.length / 2, a = D + 4, l = P(e.inactive) ?? n, c = Math.max(0, Math.min(1, e.amount ?? (i ? 1 : 0))), u = e.second ? Math.max(0, Math.min(1, e.second.amount)) : c, p = (d, v) => q(d ? o : v === 0 ? l : n, N), h = p(r, c), f = e.second ? p(!!e.second.active, u) : h, b = (e.more ?? []).map((d) => Math.max(0, Math.min(1, d.amount))), g = (e.more ?? []).map((d, v) => p(!!d.active, b[v]));
+function Dd(t, e) {
+  const { color: n, open: i = !0, active: r = !1, accent: o = N } = e, s = t.length / 2, a = F + 4, l = P(e.inactive) ?? n, c = Math.max(0, Math.min(1, e.amount ?? (i ? 1 : 0))), u = e.second ? Math.max(0, Math.min(1, e.second.amount)) : c, p = (d, v) => q(d ? o : v === 0 ? l : n, N), h = p(r, c), f = e.second ? p(!!e.second.active, u) : h, b = (e.more ?? []).map((d) => Math.max(0, Math.min(1, d.amount))), g = (e.more ?? []).map((d, v) => p(!!d.active, b[v]));
   let m;
-  if (F(t) === "swing") {
+  if (D(t) === "swing") {
     const d = Ht(t), v = He(t), x = d > 1 ? t.length / d : t.length * v, E = Math.PI / 2 * x, k = Array.from({ length: d }, (T, C) => {
       const _ = C === 0 ? c : C === 1 ? u : b[C - 2] ?? c, W = C === 0 ? h : C === 1 ? f : g[C - 2] ?? h;
       return { index: C, amt: _, tone: W, hingeRight: d > 1 && (t.leafHinges?.[C] ? t.leafHinges[C] === "right" : C === d - 1) };
@@ -4744,7 +4744,7 @@ function Fd(t, e) {
         </g>`;
     })}
       `;
-  } else if (F(t) === "fixed") {
+  } else if (D(t) === "fixed") {
     const d = t.type === "window" ? 1.5 : 2.5;
     m = $`
         ${t.type === "window" ? $`
@@ -4754,7 +4754,7 @@ function Fd(t, e) {
               stroke=${n} stroke-width="2" />` : y}
         <line x1=${-s} y1="0" x2=${s} y2="0"
               stroke=${n} stroke-width=${d} />`;
-  } else if (F(t) === "awning") {
+  } else if (D(t) === "awning") {
     const d = Math.min(12, t.length * 0.16), v = 5, x = s - d / 2 - 1, E = Math.max(0, x - d / 2), k = Math.min(s * 0.62, 34) * c, I = Math.min(k * 0.16, E * 0.4), H = c > 0.02;
     m = $`
         <!-- jambs, as any window -->
@@ -4789,7 +4789,7 @@ function Fd(t, e) {
           <line x1=${T} y1=${-v / 2} x2=${T} y2=${v / 2}
                 stroke=${h} stroke-width="1.25" />`
     )}`;
-  } else if (F(t) === "roll")
+  } else if (D(t) === "roll")
     m = $`
         <!-- jambs -->
         <line x1=${-s} y1=${-a / 2} x2=${-s} y2=${a / 2}
@@ -4811,7 +4811,7 @@ function Fd(t, e) {
         <line x1=${-s} y1=${-a / 2} x2=${-s} y2=${a / 2}
               stroke=${n} stroke-width="2" />
         <line x1=${s} y1=${-a / 2} x2=${s} y2=${a / 2}
-              stroke=${n} stroke-width="2" />`, x = De(t);
+              stroke=${n} stroke-width="2" />`, x = Fe(t);
     if (x === "bypass") {
       const k = -s * c;
       m = $`
@@ -4927,7 +4927,7 @@ function jd(t, e) {
 function st(t, e, n) {
   return n === 90 || n === 270 ? { w: e, h: t } : { w: t, h: e };
 }
-function bt(t, e, n, i, r) {
+function $t(t, e, n, i, r) {
   switch (r) {
     case 90:
       return { x: i - e, y: t };
@@ -4960,13 +4960,13 @@ function Wd(t, e = li, n = ge) {
   return i + (r - i) * c;
 }
 const qd = 135, jn = 12;
-function Fe(t) {
+function De(t) {
   if (!(typeof t == "number" || typeof t == "string" && t.trim() !== "")) return;
   const n = typeof t == "number" ? t : Number(t);
   return Number.isFinite(n) ? n : void 0;
 }
 function Vd(t) {
-  const e = Fe(t);
+  const e = De(t);
   if (e === void 0) return 1;
   if (e <= 0) return 0;
   if (e >= jn) return 1;
@@ -4978,7 +4978,7 @@ function Kd(t, e = 0) {
   return { x: Math.sin(n), y: -Math.cos(n) };
 }
 function Gd(t, e) {
-  return ne(t) ? t.sunBearing : Fe(e) ?? qd;
+  return ne(t) ? t.sunBearing : De(e) ?? qd;
 }
 function ne(t) {
   return typeof t.sunBearing == "number" && Number.isFinite(t.sunBearing);
@@ -4999,7 +4999,7 @@ function eh(t, e, n, i) {
   return r;
 }
 function nh(t) {
-  const e = Fe(t);
+  const e = De(t);
   if (e === void 0) return 1;
   const n = (r) => r * Math.PI / 180, i = Math.tan(n(Zd)) / Math.tan(n(Math.max(1, Math.min(89, e))));
   return Math.max(0.45, Math.min(1.9, i));
@@ -5063,15 +5063,15 @@ function ch(t, e, n, i, r, o) {
   if (c <= 0) return y;
   const p = Math.min(n, i) * th(o.reach), h = (_) => ih(_, a(_), l(_)), f = wi(t, e, h), b = f.map((_) => lh(_, s, p)), g = e.map((_, W) => {
     if (!(h(_) > 0 && sh(_, t, s))) return;
-    const ht = eh(_, s, f, p), [je, Be] = Pi(_), Ni = Be.x - je.x, Hi = Be.y - je.y, Di = Math.abs(Ni * s.y - Hi * s.x) * h(_) / 2;
+    const pt = eh(_, s, f, p), [je, Be] = Pi(_), Ni = Be.x - je.x, Hi = Be.y - je.y, Fi = Math.abs(Ni * s.y - Hi * s.x) * h(_) / 2;
     return {
       // The outline runs past the falloff, so the ellipse is what bounds the
       // patch and never the polygon's flat far edge.
-      points: Bn(ah(_, s, ht + _.length, h(_))),
+      points: Bn(ah(_, s, pt + _.length, h(_))),
       cx: _.x,
       cy: _.y,
-      along: ht,
-      across: Math.max(1, Di * Yd),
+      along: pt,
+      across: Math.max(1, Fi * Yd),
       angle: Math.atan2(s.y, s.x) * 180 / Math.PI,
       lightId: `${r}-b${W}`,
       shadeId: `${r}-s${W}`,
@@ -5079,11 +5079,11 @@ function ch(t, e, n, i, r, o) {
     };
   });
   if (!g.some((_) => _ !== void 0)) return y;
-  const m = b.map(Bn), w = D, A = `${r}-shade`, d = `${r}-shadow`, v = -w, x = -w, E = n + w * 2, k = i + w * 2, I = (_, W = y) => $`<rect x=${v} y=${x} width=${E} height=${k} fill=${_}>${W}</rect>`, H = (_, W) => $`<polygon points=${_} fill=${W} stroke=${W} stroke-width=${D} />`, T = (_, W, ht) => $`<radialGradient id=${W} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
+  const m = b.map(Bn), w = F, A = `${r}-shade`, d = `${r}-shadow`, v = -w, x = -w, E = n + w * 2, k = i + w * 2, I = (_, W = y) => $`<rect x=${v} y=${x} width=${E} height=${k} fill=${_}>${W}</rect>`, H = (_, W) => $`<polygon points=${_} fill=${W} stroke=${W} stroke-width=${F} />`, T = (_, W, pt) => $`<radialGradient id=${W} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
               gradientTransform=${`translate(${_.cx} ${_.cy}) rotate(${_.angle}) scale(${_.along} ${_.across})`}>
-          <stop offset="0" stop-color=${ht} stop-opacity="1" />
-          <stop offset="0.45" stop-color=${ht} stop-opacity="0.55" />
-          <stop offset="1" stop-color=${ht} stop-opacity="0" />
+          <stop offset="0" stop-color=${pt} stop-opacity="1" />
+          <stop offset="0.45" stop-color=${pt} stop-opacity="0.55" />
+          <stop offset="1" stop-color=${pt} stop-opacity="0" />
         </radialGradient>`, C = u.shade === null ? y : $`
       <!-- Where the shade shows: everywhere, minus the patches of light, plus
            back wherever a wall stands in one. The order is the whole logic. -->
@@ -5130,7 +5130,7 @@ function dh(t) {
   }
 }
 function hh(t, e, n, i) {
-  const r = D + 4, o = D;
+  const r = F + 4, o = F;
   return $`
     <defs>
       <mask id=${i} maskUnits="userSpaceOnUse"
@@ -5154,7 +5154,7 @@ function ph(t) {
 const ve = { scale: 1, txPercent: 0, tyPercent: 0 };
 function uh(t, e, n, i, r = 0.15, o = Gr, s) {
   if (!t.length) return ve;
-  const a = t.map((k) => bt(k.x, k.y, e, n, i)), l = st(e, n, i), c = a.map((k) => k.x), u = a.map((k) => k.y), p = Math.min(...c), h = Math.max(...c), f = Math.min(...u), b = Math.max(...u), g = Math.max(h - p, b - f) * r, m = Math.max(h - p + g * 2, 1), w = Math.max(b - f + g * 2, 1), A = Math.max(1, Math.min(o, Math.min(l.w / m, l.h / w))), d = s ?? A;
+  const a = t.map((k) => $t(k.x, k.y, e, n, i)), l = st(e, n, i), c = a.map((k) => k.x), u = a.map((k) => k.y), p = Math.min(...c), h = Math.max(...c), f = Math.min(...u), b = Math.max(...u), g = Math.max(h - p, b - f) * r, m = Math.max(h - p + g * 2, 1), w = Math.max(b - f + g * 2, 1), A = Math.max(1, Math.min(o, Math.min(l.w / m, l.h / w))), d = s ?? A;
   if (!Number.isFinite(d)) return ve;
   const v = (p + h) / 2 / l.w, x = (f + b) / 2 / l.h, E = (k) => Math.min(0, Math.max(100 * (1 - d), k));
   return {
@@ -5206,7 +5206,7 @@ function wh(t, e, n) {
   if (r === void 0 || r === "none") return y;
   const o = t.points.map((a) => `${a.x},${a.y}`).join(" "), s = L(
     t.borderWidth,
-    i ? D / 2 : Yr
+    i ? F / 2 : Yr
   );
   return !i || n === void 0 ? $`<polygon class="fp-area-border" data-id=${j(t.id) ?? y}
                         data-entity=${tt(t.entity) ?? y}
@@ -5307,7 +5307,7 @@ function xh(t, e) {
 }
 class ie {
   static currentFloorEntityIds(e, n) {
-    const i = e ? $t(e) : [], r = i.find((s) => s.id === n) ?? i[0];
+    const i = e ? at(e) : [], r = i.find((s) => s.id === n) ?? i[0];
     if (!r) return [];
     const o = /* @__PURE__ */ new Set();
     for (const s of r.openings)
@@ -5369,7 +5369,7 @@ function Mh(t, e, n) {
   if (!t) return;
   if (n.has(e))
     return n.get(e);
-  const i = $t(t);
+  const i = at(t);
   let r;
   for (const o of i) {
     for (const s of o.items ?? [])
@@ -5670,7 +5670,7 @@ let R = class extends Q {
                 ${(e) => {
       this._logRef = e instanceof HTMLUListElement ? e : void 0, this._logRef && this.events.length && this._syncLogToCurrentEvent();
     }}
-              >${yt(this.events, (e, n) => `${e.timestamp}-${e.entityId}-${e.newState}-${n}`, (e) => this._renderEventItem(e, t?.timestamp === e.timestamp))}</ul>` : y}
+              >${gt(this.events, (e, n) => `${e.timestamp}-${e.entityId}-${e.newState}-${n}`, (e) => this._renderEventItem(e, t?.timestamp === e.timestamp))}</ul>` : y}
           ${!this.logExpanded && !this.events.length ? S`<div class="replay-empty">No history events yet.</div>` : y}
         </div>
       </div>
@@ -6070,7 +6070,7 @@ const Nh = "--fp-color-", Hh = 24;
 function re(t) {
   return typeof t != "string" ? "" : t.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
 }
-function Dh(t) {
+function Fh(t) {
   return Nh + re(t);
 }
 function Ue(t) {
@@ -6084,8 +6084,8 @@ function Ue(t) {
   }
   return n;
 }
-function Fh(t) {
-  return Ue(t).map((e) => `${Dh(e.name)}:${e.color};`).join("");
+function Dh(t) {
+  return Ue(t).map((e) => `${Fh(e.name)}:${e.color};`).join("");
 }
 function Uh(t) {
   return Ue(t).map((e) => `${re(e.name)}=${e.color}`).join(",");
@@ -6146,9 +6146,9 @@ class Gh extends HTMLElement {
         return;
       }
       const r = i.target;
-      n.hasHold && this.timer && (clearTimeout(this.timer), this.timer = void 0), n.hasHold && this.held ? Dt(r, "hold") : n.hasDoubleClick ? i.type === "click" && i.detail < 2 || !this.dblClickTimeout ? this.dblClickTimeout = window.setTimeout(() => {
-        this.dblClickTimeout = void 0, Dt(r, "tap");
-      }, Kh) : (clearTimeout(this.dblClickTimeout), this.dblClickTimeout = void 0, Dt(r, "double_tap")) : Dt(r, "tap");
+      n.hasHold && this.timer && (clearTimeout(this.timer), this.timer = void 0), n.hasHold && this.held ? Ft(r, "hold") : n.hasDoubleClick ? i.type === "click" && i.detail < 2 || !this.dblClickTimeout ? this.dblClickTimeout = window.setTimeout(() => {
+        this.dblClickTimeout = void 0, Ft(r, "tap");
+      }, Kh) : (clearTimeout(this.dblClickTimeout), this.dblClickTimeout = void 0, Ft(r, "double_tap")) : Ft(r, "tap");
     }, e.actionHandler.handleKeyDown = (i) => {
       ["Enter", " "].includes(i.key) && (i.preventDefault(), i.currentTarget.actionHandler.end(i));
     }, e.addEventListener("touchstart", e.actionHandler.start, { passive: !0 }), e.addEventListener("touchend", e.actionHandler.end), e.addEventListener("touchcancel", e.actionHandler.end), e.addEventListener("mousedown", e.actionHandler.start, { passive: !0 }), e.addEventListener("click", e.actionHandler.end), e.addEventListener("keydown", e.actionHandler.handleKeyDown)));
@@ -6157,7 +6157,7 @@ class Gh extends HTMLElement {
 function Xh(t, e) {
   return t.hasHold === e.hasHold && t.hasDoubleClick === e.hasDoubleClick && t.disabled === e.disabled;
 }
-function Dt(t, e) {
+function Ft(t, e) {
   t.dispatchEvent(
     new CustomEvent("action", { detail: { action: e }, bubbles: !0, composed: !0 })
   );
@@ -6171,7 +6171,7 @@ function Zh() {
 customElements.get("action-handler-fp-ef") || customElements.define("action-handler-fp-ef", Gh);
 const Yh = (t, e) => {
   Zh().bind(t, e);
-}, ut = Jt(
+}, ft = Jt(
   class extends Qt {
     update(t, [e]) {
       return Yh(t.element, e), K;
@@ -6477,7 +6477,7 @@ class Qh {
     this._card.requestUpdate();
   }
 }
-var tp = Object.defineProperty, ep = Object.getOwnPropertyDescriptor, dt = (t, e, n, i) => {
+var tp = Object.defineProperty, ep = Object.getOwnPropertyDescriptor, ht = (t, e, n, i) => {
   for (var r = i > 1 ? void 0 : i ? ep(e, n) : e, o = t.length - 1, s; o >= 0; o--)
     (s = t[o]) && (r = (i ? s(e, n, r) : s(r)) || r);
   return i && r && tp(e, n, r), r;
@@ -6535,7 +6535,7 @@ let B = class extends Q {
     }, this._watchedEntities = wc(this._config), this._syncHistoryServiceContext(), this._replayController.clearConfigColorCache();
     const n = this._replayCacheKey();
     if (n !== this._lastReplayCacheKey && (this._lastReplayCacheKey = n, this._replayController.historyService().clearCache()), this._replayController.syncToConfig(), !this._activeFloorId) {
-      const i = $t(this._config), r = Gn.get(Xn(i));
+      const i = at(this._config), r = Gn.get(Xn(i));
       r && i.some((o) => o.id === r) && (this._activeFloorId = r);
     }
   }
@@ -6630,7 +6630,7 @@ let B = class extends Q {
     if (!t.shutterSecondaryEntity || Pn(t) !== "swing") return;
     const n = e?.states[t.shutterSecondaryEntity];
     return {
-      amount: mt(n, t.shutterInvert),
+      amount: bt(n, t.shutterInvert),
       active: he(n, t.shutterInvert)
     };
   }
@@ -6684,7 +6684,7 @@ let B = class extends Q {
    * nobody can see.
    */
   _renderShutterMark(t, e, n, i, r) {
-    const o = t.shutterEntity, s = r?.states[o], a = mt(s, t.shutterInvert) > 0, l = he(s, t.shutterInvert), c = Pd(t, s, a, this.hass?.entities?.[o]?.icon), u = P(t.shutterActiveColor ?? t.activeColor) ?? N, p = Ii(t), h = bt(p.x, p.y, e.width, e.height, n), f = st(e.width, e.height, n), b = Mi(t, n), g = U(Nn, i), m = `translate(calc(${b.x} * ${g}), calc(${b.y} * ${g}))`, w = U(Hn, i), A = r?.states[o]?.attributes?.friendly_name ?? o;
+    const o = t.shutterEntity, s = r?.states[o], a = bt(s, t.shutterInvert) > 0, l = he(s, t.shutterInvert), c = Pd(t, s, a, this.hass?.entities?.[o]?.icon), u = P(t.shutterActiveColor ?? t.activeColor) ?? N, p = Ii(t), h = $t(p.x, p.y, e.width, e.height, n), f = st(e.width, e.height, n), b = Mi(t, n), g = U(Nn, i), m = `translate(calc(${b.x} * ${g}), calc(${b.y} * ${g}))`, w = U(Hn, i), A = r?.states[o]?.attributes?.friendly_name ?? o;
     return S`
       <div
         class="shutter-mark ${l ? "on" : "off"}"
@@ -6698,11 +6698,11 @@ let B = class extends Q {
         @action=${() => {
       this.hass && At(this, this.hass, { entity: o }, { action: "more-info" });
     }}
-        .actionHandler=${ut({})}
+        .actionHandler=${ft({})}
       >
         <ha-icon
           icon=${c}
-          style="--mdc-icon-size:${U(Dn, i)};"
+          style="--mdc-icon-size:${U(Fn, i)};"
         ></ha-icon>
       </div>
     `;
@@ -6721,7 +6721,7 @@ let B = class extends Q {
    * what keeps the two from stacking on an opening that draws both.
    */
   _renderOpeningMark(t, e, n, i, r) {
-    const o = t.entity, s = r?.states[o], a = this._openingAmount(t, r) > 0, l = this._openingActive(t, r), c = Nd(t, s, a, this.hass?.entities?.[o]?.icon), u = P(t.activeColor) ?? N, p = Hd(t), h = bt(p.x, p.y, e.width, e.height, n), f = st(e.width, e.height, n), b = Dd(t, n), g = U(Nn, i), m = `translate(calc(${b.x} * ${g}), calc(${b.y} * ${g}))`, w = U(Hn, i), A = r?.states[o]?.attributes?.friendly_name ?? o;
+    const o = t.entity, s = r?.states[o], a = this._openingAmount(t, r) > 0, l = this._openingActive(t, r), c = Nd(t, s, a, this.hass?.entities?.[o]?.icon), u = P(t.activeColor) ?? N, p = Hd(t), h = $t(p.x, p.y, e.width, e.height, n), f = st(e.width, e.height, n), b = Fd(t, n), g = U(Nn, i), m = `translate(calc(${b.x} * ${g}), calc(${b.y} * ${g}))`, w = U(Hn, i), A = r?.states[o]?.attributes?.friendly_name ?? o;
     return S`
       <div
         class="shutter-mark ${l ? "on" : "off"}"
@@ -6735,11 +6735,11 @@ let B = class extends Q {
         @action=${() => {
       this.hass && At(this, this.hass, { entity: o }, { action: "more-info" });
     }}
-        .actionHandler=${ut({})}
+        .actionHandler=${ft({})}
       >
         <ha-icon
           icon=${c}
-          style="--mdc-icon-size:${U(Dn, i)};"
+          style="--mdc-icon-size:${U(Fn, i)};"
         ></ha-icon>
       </div>
     `;
@@ -6752,13 +6752,19 @@ let B = class extends Q {
    * dropping a zoom that belonged to the floor being left.
    */
   _goToFloor(t, e) {
-    const n = this._activeFloorId === e, i = this._activeFloorId;
+    const n = this._activeFloorId === e, i = this._shownFloorId();
     this._activeFloorId = e, Gn.set(Xn(t), e), this._zoomedAreaId && this._emitAreaTap(this._zoomedAreaId, !1, i), this._zoomedAreaId = void 0, !(n || !this.hass || !this._config?.historyReplay?.enabled) && this._replayController.resetForFloorChange();
+  }
+  /** floorplan-panel: ID der angezeigten Etage, mit demselben Fallback wie render(). */
+  _shownFloorId() {
+    if (!this._config) return this._activeFloorId;
+    const t = at(this._config);
+    return (t.find((e) => e.id === this._activeFloorId) ?? t.find((e) => e.id === this._config?.defaultFloor) ?? t[0])?.id;
   }
   /** floorplan-panel: service floorplan_panel.show_room — jump to a room (id or name) and zoom in. */
   showRoom(t, e) {
     if (!this._config) return !1;
-    const n = $t(this._config), i = t.toLowerCase();
+    const n = at(this._config), i = t.toLowerCase();
     for (const r of n) {
       if (e && r.id !== e) continue;
       const o = r.areas.find((s) => s.id === t || (s.name ?? "").toLowerCase() === i);
@@ -6773,7 +6779,7 @@ let B = class extends Q {
     const t = this._zoomedAreaId;
     this._zoomedAreaId = void 0, this._emitAreaTap(t, !1);
   }
-  _emitAreaTap(t, e, n = this._activeFloorId) {
+  _emitAreaTap(t, e, n = this._shownFloorId()) {
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
         detail: { areaId: t, floorId: n, zoomed: e },
@@ -6786,7 +6792,7 @@ let B = class extends Q {
     const e = Date.now();
     t.id === this._lastAreaTapId && e - this._lastAreaTapAt < 350 || (this._lastAreaTapAt = e, this._lastAreaTapId = t.id, this._zoomedAreaId = this._zoomedAreaId === t.id ? void 0 : t.id, this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
-        detail: { areaId: t.id, floorId: this._activeFloorId, zoomed: this._zoomedAreaId === t.id },
+        detail: { areaId: t.id, floorId: this._shownFloorId(), zoomed: this._zoomedAreaId === t.id },
         bubbles: !0,
         composed: !0
       })
@@ -6848,7 +6854,7 @@ let B = class extends Q {
     n.style.setProperty("--fp-ink-x", `${t.clientX - i.left}px`), n.style.setProperty("--fp-ink-y", `${t.clientY - i.top}px`), n.classList.remove("inking"), n.offsetWidth, n.classList.add("inking");
   }
   _renderItem(t, e, n, i, r) {
-    const o = this._isOn(t, r), s = Nc(r, t), a = t.entity ? r?.states[t.entity] : void 0, l = ki(t, a), c = P(Le(t.stateColor, l)), u = Fc(t, c), p = !!this.hass && In(t, a?.state), h = Pc(t, a?.state, r), f = Mn(t) !== "none", b = t.display ?? "badge", g = Ac(a), m = P(t.activeColor) ?? g, w = o || p ? void 0 : P(t.inactiveColor), A = t.rippleColor ?? c ?? t.activeColor ?? g ?? N, d = Er(
+    const o = this._isOn(t, r), s = Nc(r, t), a = t.entity ? r?.states[t.entity] : void 0, l = ki(t, a), c = P(Le(t.stateColor, l)), u = Dc(t, c), p = !!this.hass && In(t, a?.state), h = Pc(t, a?.state, r), f = Mn(t) !== "none", b = t.display ?? "badge", g = Ac(a), m = P(t.activeColor) ?? g, w = o || p ? void 0 : P(t.inactiveColor), A = t.rippleColor ?? c ?? t.activeColor ?? g ?? N, d = Er(
       qh(
         c ?? (o ? m : w),
         this._config?.palette
@@ -6863,7 +6869,7 @@ let B = class extends Q {
       </div>` : f && (I = S`<span style="${k}">
         ${this._renderBadge(t, i, r)}
       </span>`);
-    const H = bt(t.x, t.y, e.width, e.height, n), T = st(e.width, e.height, n), C = lc(t);
+    const H = $t(t.x, t.y, e.width, e.height, n), T = st(e.width, e.height, n), C = lc(t);
     return S`
       <div
         class="item fp-item ${o ? "on" : "off"} ${p ? "offline" : ""} ${c ? "state-colored" : ""} ${w ? "inactive-colored" : ""} ${C ? "interactive" : ""}"
@@ -6875,7 +6881,7 @@ let B = class extends Q {
         role=${C ? "button" : y}
         tabindex=${C ? "0" : y}
         @action=${(_) => this._handleItemAction(_, t)}
-        .actionHandler=${ut({
+        .actionHandler=${ft({
       hasHold: Z(t.hold_action),
       hasDoubleClick: Z(t.double_tap_action),
       // Unbinds the gesture listeners outright, so keyboard activation
@@ -6888,7 +6894,7 @@ let B = class extends Q {
         ${C && de(e) === "ripple" ? S`<span class="press-ink" aria-hidden="true"></span>` : y}
         ${s ? S`<span
               class="label ${I === y ? "inflow" : ""} label-${Hc(t)}"
-              style="font-size:${U(Dc(t.labelSize), i)};${u ? `color:${u};` : ""}"
+              style="font-size:${U(Fc(t.labelSize), i)};${u ? `color:${u};` : ""}"
               >${s}</span
             >` : y}
       </div>
@@ -6896,7 +6902,7 @@ let B = class extends Q {
   }
   _renderAreaLabel(t, e, n, i) {
     if (!t.name || (t.showName ?? !0) === !1) return y;
-    const r = ph(t.points), o = bt(r.x, r.y, e.width, e.height, n), s = st(e.width, e.height, n), a = qc(t.labelSize, i);
+    const r = ph(t.points), o = $t(r.x, r.y, e.width, e.height, n), s = st(e.width, e.height, n), a = qc(t.labelSize, i);
     return S`
       <div
         class="area-label"
@@ -6907,7 +6913,7 @@ let B = class extends Q {
     `;
   }
   _renderText(t, e, n, i) {
-    const r = bt(t.x, t.y, e.width, e.height, n), o = st(e.width, e.height, n);
+    const r = $t(t.x, t.y, e.width, e.height, n), o = st(e.width, e.height, n);
     return S`
       <div
         class="text fp-text"
@@ -6923,7 +6929,7 @@ let B = class extends Q {
   }
   render() {
     if (!this._config) return S`${y}`;
-    const t = this._config, e = this._replayController.getRenderState(), n = gr(this.hass, this._watchedEntities, this._replayController.historyService(), e.enabled, e.currentTime), i = $t(t), r = i.find((d) => d.id === this._activeFloorId) ?? i.find((d) => d.id === t.defaultFloor) ?? i[0], o = Ud(t, this._portrait), s = st(L(t.width, yn), L(t.height, gn), o), a = Bd(t.width, t.height, o), l = Wc(t.overlayScale), c = t.sunDimming ? Wd(
+    const t = this._config, e = this._replayController.getRenderState(), n = gr(this.hass, this._watchedEntities, this._replayController.historyService(), e.enabled, e.currentTime), i = at(t), r = i.find((d) => d.id === this._activeFloorId) ?? i.find((d) => d.id === t.defaultFloor) ?? i[0], o = Ud(t, this._portrait), s = st(L(t.width, yn), L(t.height, gn), o), a = Bd(t.width, t.height, o), l = Wc(t.overlayScale), c = t.sunDimming ? Wd(
       n?.states["sun.sun"]?.attributes?.elevation,
       L(t.sunBrightnessMin, li),
       L(t.sunBrightnessMax, ge)
@@ -6941,7 +6947,7 @@ let B = class extends Q {
           d,
           this._openingAmount(d, n),
           this._openingSecond(d, n)?.amount,
-          d.shutterEntity ? mt(n?.states[d.shutterEntity], d.shutterInvert) : void 0,
+          d.shutterEntity ? bt(n?.states[d.shutterEntity], d.shutterInvert) : void 0,
           this._openingMore(d, n)?.map((v) => v.amount)
         )
       )
@@ -6984,7 +6990,7 @@ let B = class extends Q {
            every --fp-skin-* token exactly as issue #155 left it. -->
       <ha-card
         .header=${w ? y : t.title ?? y}
-        style=${Fh(t.palette) || y}
+        style=${Dh(t.palette) || y}
       >
         <div class="card-shell ${this._replayController.isHistoryVisible() ? "replay-visible" : ""}">
           ${this._config.historyReplay?.enabled ? this._renderReplayPanel() : y}
@@ -7057,7 +7063,7 @@ let B = class extends Q {
                     role=${v ? "button" : y}
                     tabindex=${v ? "0" : y}
                     @action=${(x) => this._onAreaAction(x, d)}
-                    .actionHandler=${ut({
+                    .actionHandler=${ft({
           // Only wait out the timers when a gesture can resolve:
           // otherwise every tap on an ordinary room would sit for
           // 500ms before zooming.
@@ -7107,7 +7113,7 @@ let B = class extends Q {
         const E = i.find((k) => k.id === x)?.name;
         return $`<g class="fp-furniture-link" role="button" tabindex="0"
                     @action=${() => this._goToFloor(i, x)}
-                    .actionHandler=${ut({
+                    .actionHandler=${ft({
           // A staircase has one gesture. Saying so keeps a tap from
           // sitting out the hold and double-tap timers before it
           // does anything.
@@ -7172,7 +7178,7 @@ let B = class extends Q {
           // A shutter that is all the way down stops the light, as
           // one does. Undefined where none is bound, so an opening
           // without a shutter is judged on itself alone.
-          shutterOpen: (d) => d.shutterEntity ? mt(n?.states[d.shutterEntity], d.shutterInvert) : void 0,
+          shutterOpen: (d) => d.shutterEntity ? bt(n?.states[d.shutterEntity], d.shutterInvert) : void 0,
           light: t.sunlightColor ?? be,
           shade: t.sunShade === !1 ? null : t.sunShadeColor ?? $e
         }
@@ -7202,7 +7208,7 @@ let B = class extends Q {
         )
       )}
             </g>
-            ${yt(
+            ${gt(
         // Keyed by id: switching floors must create fresh DOM nodes.
         // Unkeyed, Lit morphs floor A's openings into floor B's, and the
         // 0.5s leaf/panel transitions animate the leftover state — a
@@ -7210,7 +7216,7 @@ let B = class extends Q {
         r.openings,
         (d, v) => d.id || v,
         (d) => {
-          const v = this._openingAmount(d, n), x = d.shutterEntity ? n?.states[d.shutterEntity] : void 0, E = Fd(d, {
+          const v = this._openingAmount(d, n), x = d.shutterEntity ? n?.states[d.shutterEntity] : void 0, E = Dd(d, {
             color: si,
             // The closed tone (issue #228). Absent, the moving parts stay
             // the wall colour, which is what a closed opening always was —
@@ -7231,7 +7237,7 @@ let B = class extends Q {
             // External roller shutter layer (issue #74). No entity bound
             // yet → previewed shut, like a static plan.
             shutter: d.shutterEntity ? {
-              amount: mt(x, d.shutterInvert),
+              amount: bt(x, d.shutterInvert),
               active: he(x, d.shutterInvert),
               style: Pn(d),
               // The shutter's own accent, falling back to the
@@ -7244,10 +7250,10 @@ let B = class extends Q {
             } : void 0
           });
           if (!Ed(d, this._featuresOf)) return E;
-          const k = d.length / 2, I = D + 4;
+          const k = d.length / 2, I = F + 4;
           return $`<g class="fp-opening" role="button" tabindex="0"
                     @action=${(H) => this._onOpeningAction(H, d)}
-                    .actionHandler=${ut({
+                    .actionHandler=${ft({
             // Only wait out the hold/double-tap timers when a gesture
             // actually resolves: otherwise every tap on a plain
             // contact sensor would sit for 500ms before answering.
@@ -7261,7 +7267,7 @@ let B = class extends Q {
                 </g>`;
         }
       )}
-            ${yt(
+            ${gt(
         r.trackers ?? [],
         (d, v) => d.id || v,
         (d) => xh(d, {
@@ -7278,9 +7284,9 @@ let B = class extends Q {
                  the canvas, and without it every tappable opening underneath
                  stops responding (the lesson from #108). -->
             ${t.sunDimming ? $`${b}<rect class="fp-sun-dim"
-                            x=${-D} y=${-D}
-                            width=${t.width + D * 2}
-                            height=${t.height + D * 2}
+                            x=${-F} y=${-F}
+                            width=${t.width + F * 2}
+                            height=${t.height + F * 2}
                             fill="#000"
                             mask=${b === y ? y : `url(#${f})`}
                             opacity=${1 - c} />` : y}
@@ -7293,19 +7299,19 @@ let B = class extends Q {
           >
             ${r.areas?.map((d) => this._renderAreaLabel(d, t, o, l))}
             ${r.texts.map((d) => this._renderText(d, t, o, l))}
-            ${yt(
+            ${gt(
       // Keyed like the openings above: a floor switch must build fresh
       // nodes rather than morph one floor's badges into another's.
       r.openings.filter((d) => Od(d)),
       (d, v) => `${d.id || v}-shutter`,
       (d) => this._renderShutterMark(d, t, o, l, n)
     )}
-            ${yt(
+            ${gt(
       r.openings.filter((d) => zd(d)),
       (d, v) => `${d.id || v}-opening`,
       (d) => this._renderOpeningMark(d, t, o, l, n)
     )}
-            ${yt(
+            ${gt(
       // No entity filter: devices that exist physically but have no HA
       // entity still deserve their badge (issue #39). Keyed by id so a
       // floor switch builds fresh DOM (see the openings comment).
@@ -8313,25 +8319,25 @@ B.styles = [
     }
   `
 ];
-dt([
+ht([
   M({ attribute: !1 })
 ], B.prototype, "hass", 2);
-dt([
+ht([
   M({ attribute: !1 })
 ], B.prototype, "optionen", 2);
-dt([
-  lt()
+ht([
+  ct()
 ], B.prototype, "_config", 2);
-dt([
-  lt()
+ht([
+  ct()
 ], B.prototype, "_activeFloorId", 2);
-dt([
-  lt()
+ht([
+  ct()
 ], B.prototype, "_zoomedAreaId", 2);
-dt([
-  lt()
+ht([
+  ct()
 ], B.prototype, "_portrait", 2);
-B = dt([
+B = ht([
   Yt("fp-ef-card")
 ], B);
 var np = Object.defineProperty, ip = Object.getOwnPropertyDescriptor, se = (t, e, n, i) => {
@@ -8477,10 +8483,10 @@ se([
   M({ attribute: !1 })
 ], wt.prototype, "hass", 2);
 se([
-  lt()
+  ct()
 ], wt.prototype, "_plan", 2);
 se([
-  lt()
+  ct()
 ], wt.prototype, "_error", 2);
 wt = se([
   Yt("floorplan-panel-card")
