@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "floorplan_panel"
-VERSION = "0.26.1"
+VERSION = "0.27.0"
 
 STORAGE_VERSION = 1
 STORAGE_KEY_PLAN = f"{DOMAIN}.plan"
@@ -27,3 +27,12 @@ PANEL_COMPONENT = "floorplan-panel"
 PANEL_FILE = "floorplan-panel.js"
 
 STATIC_URL = f"/{DOMAIN}_static"
+
+CARD_FILE = "floorplan-card.js"
+CARD_TYPE = "floorplan-panel-card"
+
+CONF_AUTO_OFF_MINUTES = "auto_off_minutes"
+DEFAULT_AUTO_OFF_MINUTES = 5
+MAX_AUTO_OFF_MINUTES = 1440
+
+PLATFORMS = ["switch", "binary_sensor"]

@@ -1,13 +1,14 @@
-"""Dienste für Automationen: Raum im offenen Panel zeigen, Ansicht zurücksetzen."""
+"""Dienste für Automationen: Raum wählen, Auswahl zurücksetzen. Beide setzen die Raumschalter."""
 
 from __future__ import annotations
 
 import voluptuous as vol
 
 from homeassistant.core import HomeAssistant, ServiceCall, callback
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.exceptions import ServiceValidationError
 
-from .const import DOMAIN, SIGNAL_EVENT
+from .const import DOMAIN
+from .rooms import find_room, plan_rooms
 
 SERVICE_SHOW_ROOM = "show_room"
 SERVICE_RESET_VIEW = "reset_view"
@@ -21,13 +22,18 @@ def async_register_services(hass: HomeAssistant) -> None:
 
     @callback
     def show_room(call: ServiceCall) -> None:
-        async_dispatcher_send(
-            hass, SIGNAL_EVENT, {"type": "show_room", "room": call.data["room"], "floor": call.data.get("floor")}
-        )
+        data = hass.data.get(DOMAIN)
+        if data is None:
+            raise ServiceValidationError("Floorplan Panel ist nicht geladen")
+        room = find_room(plan_rooms(data.plan), call.data["room"], call.data.get("floor"))
+        if room is None:
+            raise ServiceValidationError(f"Raum nicht gefunden: {call.data['room']}")
+        data.selection.async_select(room.key)
 
     @callback
     def reset_view(call: ServiceCall) -> None:
-        async_dispatcher_send(hass, SIGNAL_EVENT, {"type": "reset_view"})
+        if (data := hass.data.get(DOMAIN)) is not None:
+            data.selection.async_clear()
 
     if not hass.services.has_service(DOMAIN, SERVICE_SHOW_ROOM):
         hass.services.async_register(DOMAIN, SERVICE_SHOW_ROOM, show_room, schema=SHOW_ROOM_SCHEMA)

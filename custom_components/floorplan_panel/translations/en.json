@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Floorplan Panel",
-        "description": "Adds the floor plan as its own sidebar entry. Rooms, walls and devices are then edited directly in the panel."
+        "description": "Sets up the floor plan. It is edited in the admin-only “Grundriss” panel and shown on dashboards as the “Grundriss” card."
       }
     },
     "abort": {
@@ -13,15 +13,32 @@
   "services": {
     "show_room": {
       "name": "Show room",
-      "description": "Zooms the open floor plan panel to a room and opens its sidebar.",
+      "description": "Selects a room and turns its room switch on. Cards zoom to it.",
       "fields": {
-        "room": {"name": "Room", "description": "ID or name of the room."},
-        "floor": {"name": "Floor", "description": "Floor ID (optional)."}
+        "room": {
+          "name": "Room",
+          "description": "ID or name of the room."
+        },
+        "floor": {
+          "name": "Floor",
+          "description": "Floor ID (optional)."
+        }
       }
     },
     "reset_view": {
       "name": "Reset view",
-      "description": "Zooms the open floor plan panel back out to the whole floor."
+      "description": "Turns the room switch off. Cards zoom back out to the whole floor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Floor plan options",
+        "description": "After how many minutes the selected room is deselected automatically. 0 = never.",
+        "data": {
+          "auto_off_minutes": "Auto-off (minutes)"
+        }
+      }
     }
   }
 }
