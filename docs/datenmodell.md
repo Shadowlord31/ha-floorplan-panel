@@ -37,7 +37,7 @@ Das Format ist das von easy-floorplan (siehe `NOTICE.md`). Eigene Ergänzungen, 
 
 - Räume: `type` (`room`, `balcony`, `hallway`, `staircase`, `bathroom`, `custom`) und `typeLabel` bei `custom`; Balkone werden gestrichelt gezeichnet. Rechteck-Werkzeug im Raum-Modus des Editors.
 - Öffnungen mit bis zu vier Flügeln: `sash` (`single`, `double`, `triple`, `quad`), Sensoren in `entity` (Flügel 1), `secondaryEntity` (2) und `extraEntities` (3, 4). Anschlag je Flügel in `leafHinges` (`left`/`right`/`""`; Standard: alle links, der letzte rechts). Ein Flügel ohne Sensor folgt Flügel 1.
-- Panel-Modus des Editors (Vollbild, „Fertig“) und einmaliger Import einer vorhandenen `custom:easy-floorplan-card` (YAML/JSON, auch als Dashboard-Ausschnitt): `type` wird auf `custom:fp-ef-card` gesetzt, der Rest 1:1 übernommen. Ergebnis ist nur ein Entwurf; gespeichert wird erst mit „Apply“/„Fertig“.
+- Panel-Modus des Editors (füllt den Panel-Bereich, „Fertig“ speichert) und einmaliger Import einer vorhandenen `custom:easy-floorplan-card` (YAML/JSON, auch als Dashboard-Ausschnitt): `type` wird auf `custom:fp-ef-card` gesetzt, der Rest 1:1 übernommen. Ergebnis ist nur ein Entwurf; gespeichert wird erst mit „Apply“/„Fertig“.
 
 ## Altdaten
 

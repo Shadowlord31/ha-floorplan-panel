@@ -318,7 +318,8 @@ export class EfHost extends LitElement {
     fp-ef-editor {
       flex: 1;
       display: block;
-      overflow: auto;
+      min-height: 0;
+      overflow: hidden;
     }
     dialog.import {
       width: min(640px, 92vw);

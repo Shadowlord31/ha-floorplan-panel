@@ -6752,8 +6752,8 @@ let B = class extends Q {
    * dropping a zoom that belonged to the floor being left.
    */
   _goToFloor(t, e) {
-    const n = this._activeFloorId === e;
-    this._activeFloorId = e, Gn.set(Xn(t), e), this._zoomedAreaId && this._emitAreaTap(this._zoomedAreaId, !1), this._zoomedAreaId = void 0, !(n || !this.hass || !this._config?.historyReplay?.enabled) && this._replayController.resetForFloorChange();
+    const n = this._activeFloorId === e, i = this._activeFloorId;
+    this._activeFloorId = e, Gn.set(Xn(t), e), this._zoomedAreaId && this._emitAreaTap(this._zoomedAreaId, !1, i), this._zoomedAreaId = void 0, !(n || !this.hass || !this._config?.historyReplay?.enabled) && this._replayController.resetForFloorChange();
   }
   /** floorplan-panel: service floorplan_panel.show_room — jump to a room (id or name) and zoom in. */
   showRoom(t, e) {
@@ -6773,10 +6773,10 @@ let B = class extends Q {
     const t = this._zoomedAreaId;
     this._zoomedAreaId = void 0, this._emitAreaTap(t, !1);
   }
-  _emitAreaTap(t, e) {
+  _emitAreaTap(t, e, n = this._activeFloorId) {
     this.dispatchEvent(
       new CustomEvent("fp-area-tap", {
-        detail: { areaId: t, floorId: this._activeFloorId, zoomed: e },
+        detail: { areaId: t, floorId: n, zoomed: e },
         bubbles: !0,
         composed: !0
       })

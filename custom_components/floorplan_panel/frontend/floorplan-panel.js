@@ -6321,7 +6321,7 @@ let $ = class extends ge {
    * fallback, which is already correct on the mobile dialog (transform: none).
    */
   updated() {
-    if (!this._fullscreen) return;
+    if (!this._fullscreen || this.panelMode) return;
     const e = this._editorEl;
     if (!(!e?.isConnected || typeof e.showPopover != "function") && !e.matches(":popover-open"))
       try {
@@ -8065,8 +8065,8 @@ let $ = class extends ge {
     }) : t.walls, l = !t.walls.length && !t.openings.length && !t.items.length && !t.texts.length && !t.furniture.length && !(t.trackers ?? []).length && !(t.areas ?? []).length;
     return p`
       <div
-        class="editor ${this._fullscreen ? "fullscreen" : ""}"
-        popover=${this._fullscreen ? "manual" : m}
+        class="editor ${this._fullscreen ? "fullscreen" : ""} ${this.panelMode ? "embedded" : ""}"
+        popover=${this._fullscreen && !this.panelMode ? "manual" : m}
         @pointerdown=${this._onEditorPointerDown}
       >
         ${this._floorMenuOpen || this._addMenuOpen ? p`<div
@@ -8100,7 +8100,7 @@ let $ = class extends ge {
                toolbar wraps at dialog width. -->
           ${this.panelMode ? p`<button
                 class="apply-btn done-btn"
-                title="Änderungen speichern und zurück zur Ansicht"
+                title="Änderungen speichern"
                 @click=${() => this.dispatchEvent(new CustomEvent("ef-done", { bubbles: !0, composed: !0 }))}
               >
                 <ha-icon icon="mdi:check-bold"></ha-icon> Fertig
@@ -9981,6 +9981,15 @@ $.styles = [
       color: inherit;
       background: var(--card-background-color, #fff);
       overflow: hidden;
+    }
+    /* floorplan-panel: im Panel füllt der Editor nur den Panel-Bereich (kein Popover, kein fixed). */
+    .editor.fullscreen.embedded {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
     }
     /* Toolbar-icon buttons (Expand/Exit, Apply) — match the gear button's
        icon+label alignment so they read as part of the toolbar. */
@@ -13877,7 +13886,8 @@ ne.styles = ct`
     fp-ef-editor {
       flex: 1;
       display: block;
-      overflow: auto;
+      min-height: 0;
+      overflow: hidden;
     }
     dialog.import {
       width: min(640px, 92vw);

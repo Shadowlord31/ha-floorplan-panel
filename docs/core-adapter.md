@@ -5,7 +5,7 @@
 ## Version und Release
 
 Schema `core-v<MAJOR>.<MINOR>.<PATCH>`, z. B. `core-v1.0.0`. Die Version steht in `frontend/src/core/version.ts` (`KERN_VERSION`).
-Ein Tag `core-v*` löst den Workflow `core-release.yml` aus. Das Release enthält `floorplan-core.js`, `floorplan-core.js.sha256` und `LICENSES.txt`.
+Ein Tag `core-v*` löst den Workflow `core-release.yml` aus. Das Release wird als **Pre-Release** (nicht „Latest“) veröffentlicht, damit HACS es nicht als Version der Integration führt. Es enthält `floorplan-core.js`, `floorplan-core.js.sha256` und `LICENSES.txt`.
 Die gebauten Dateien liegen zusätzlich eingecheckt in `core-dist/`.
 Der Workflow-Text liegt als Kopie in `docs/workflows/core-release.yml` und gehört nach `.github/workflows/core-release.yml`.
 
