@@ -1495,7 +1495,7 @@ export class FloorplanCard extends LitElement {
                 class="zoom-out"
                 title="Zoom out"
                 aria-label="Zoom out"
-                @click=${() => (this._zoomedAreaId = undefined)}
+                @click=${() => this.resetView()}
               >
                 <ha-icon icon="mdi:magnify-minus-outline"></ha-icon>
               </button>`

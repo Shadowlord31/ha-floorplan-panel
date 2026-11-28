@@ -7449,7 +7449,7 @@ let B = class extends Z {
                 class="zoom-out"
                 title="Zoom out"
                 aria-label="Zoom out"
-                @click=${() => this._zoomedAreaId = void 0}
+                @click=${() => this.resetView()}
               >
                 <ha-icon icon="mdi:magnify-minus-outline"></ha-icon>
               </button>` : y}
