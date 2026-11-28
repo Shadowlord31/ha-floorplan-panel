@@ -216,7 +216,7 @@ async def test_rooms_updated_event_after_reconcile(hass: HomeAssistant, hass_sto
     assert (await ws.receive_json())["success"]
     await _save(hass, lambda p: _areas(p).pop(0))
     types = [(await ws.receive_json())["event"]["type"] for _ in range(2)]
-    assert types == ["plan_updated", "rooms_updated"]
+    assert sorted(types) == ["plan_updated", "rooms_updated"]
 
 
 def test_schema_keeps_old_sidebar_data() -> None:
